@@ -7,11 +7,11 @@ import Container from "@/components/ui/Container";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const projectThemes = [
-  { accent: "#6c63ff", glow: "rgba(108, 99, 255, 0.18)", label: "CINEMATIC // 4K" },
-  { accent: "#38bdf8", glow: "rgba(56, 189, 248, 0.18)", label: "MOTION // VFX" },
-  { accent: "#10b981", glow: "rgba(16, 185, 129, 0.18)", label: "ACES // GRADE" },
-  { accent: "#f59e0b", glow: "rgba(245, 158, 11, 0.18)", label: "3D // SIMULATION" },
-  { accent: "#ec4899", glow: "rgba(236, 72, 153, 0.18)", label: "COMMERCIAL // CUT" },
+  { accent: "#6c63ff", glow: "rgba(108, 99, 255, 0.18)", label: "STARTUP // REEL" },
+  { accent: "#ec4899", glow: "rgba(236, 72, 153, 0.18)", label: "BRAND // COLLAB" },
+  { accent: "#f59e0b", glow: "rgba(245, 158, 11, 0.18)", label: "MOTION // OPENER" },
+  { accent: "#38bdf8", glow: "rgba(56, 189, 248, 0.18)", label: "CINEMATIC // VFX" },
+  { accent: "#10b981", glow: "rgba(16, 185, 129, 0.18)", label: "GRAPHICS // REEL" },
 ];
 
 export default function VideoSection() {

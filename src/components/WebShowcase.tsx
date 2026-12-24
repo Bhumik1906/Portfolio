@@ -7,11 +7,11 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 const webThemes = [
   {
-    accent: "#6c63ff",
-    glow: "rgba(108, 99, 255, 0.18)",
-    badge: "ENTERPRISE SAAS",
-    tagline: "REAL-TIME ANALYTICS ENGINE",
-    type: "analytics",
+    accent: "#10b981",
+    glow: "rgba(16, 185, 129, 0.2)",
+    badge: "LIVE WEB APP",
+    tagline: "PERSONAL FINANCE & EXPENSE TRACKING",
+    type: "finance",
   },
   {
     accent: "#00f0ff",
@@ -21,10 +21,10 @@ const webThemes = [
     type: "creative",
   },
   {
-    accent: "#10b981",
-    glow: "rgba(16, 185, 129, 0.18)",
+    accent: "#6c63ff",
+    glow: "rgba(108, 99, 255, 0.18)",
     badge: "FULL-STACK PLATFORM",
-    tagline: "NEXT.JS 16 & ULTRA-LOW LATENCY",
+    tagline: "NEXT.JS & ULTRA-LOW LATENCY",
     type: "platform",
   },
 ];
@@ -35,9 +35,9 @@ export default function WebShowcase() {
       <Container>
         {/* Standardized Section Header */}
         <SectionHeader
-          eyebrow="02 / SHOWCASE"
-          title="WEB / DEVELOPMENT"
-          description="Interactive web applications and digital platforms engineered with modern TypeScript, high performance, and clean design."
+          eyebrow="02 / WEBSITES"
+          title="WEB / PROJECTS"
+          description="Live web applications built for real-world utility — designed with clean interfaces, smooth performance, and thoughtful user experience."
         />
 
         {/* Alternating Project Rows with Identical Grid & Dividers */}
@@ -185,7 +185,7 @@ function WebProjectRow({
               style={{ "--accent": theme.accent } as React.CSSProperties}
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.accent }} />
-              <span className="text-xs font-semibold tracking-wider text-white">VIEW LIVE PROJECT</span>
+              <span className="text-xs font-semibold tracking-wider text-white">VISIT LIVE WEBSITE</span>
               <span className="arrow text-sm text-white">↗</span>
             </a>
           </div>
@@ -233,7 +233,7 @@ function WebProjectRow({
                 {/* URL Bar */}
                 <div className="flex items-center gap-2 px-3.5 py-1 rounded-md bg-white/[0.04] border border-white/5 text-[0.68rem] font-mono text-[#888899] tracking-wider truncate max-w-[280px]">
                   <span className="text-white/30">🔒</span>
-                  <span>https://{project.title.toLowerCase().replace(/\s+/g, "")}.io</span>
+                  <span>{project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
                 </div>
 
                 {/* Device Viewport Selector Toggle */}
@@ -301,32 +301,32 @@ function WebProjectRow({
                         borderColor: `${theme.accent}30`,
                       }}
                     >
-                      LIVE V2.4
+                      LIVE APP
                     </span>
                   </div>
                 </div>
 
                 {/* Project-Specific Interactive Mockup Display */}
                 {index === 0 && (
-                  /* Type 1: Analytics / Cloud Platform Dashboard with Sparkline Chart */
+                  /* Type 1: Nomi Expense Tracker Preview Dashboard */
                   <div className="relative z-10 my-auto py-2">
                     <div className="flex justify-between items-end mb-3">
                       <div>
                         <span className="text-[0.6rem] font-mono text-[#71717a] uppercase tracking-wider block">
-                          SYSTEM PERFORMANCE
+                          MONTHLY SPENDING OVERVIEW
                         </span>
                         <div className="text-lg sm:text-2xl font-bold text-white tracking-tight">
-                          28.4K <span className="text-xs font-mono text-[#27c93f]">+14.2%</span>
+                          Track Every Rupee <span className="text-xs font-mono text-[#10b981]">LIVE</span>
                         </div>
                       </div>
                       <div className="flex gap-1 text-[0.62rem] font-mono text-[#71717a]">
-                        <span className="px-1.5 py-0.5 rounded bg-white/5 text-white">7D</span>
-                        <span className="px-1.5 py-0.5">30D</span>
-                        <span className="px-1.5 py-0.5">1Y</span>
+                        <span className="px-1.5 py-0.5 rounded bg-white/10 text-white">WEEK</span>
+                        <span className="px-1.5 py-0.5">MONTH</span>
+                        <span className="px-1.5 py-0.5">YEAR</span>
                       </div>
                     </div>
 
-                    {/* SVG Sparkline Graph */}
+                    {/* SVG Expense Trend Graph */}
                     <div className="h-16 w-full relative mb-3">
                       <svg className="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 40">
                         <defs>
@@ -336,34 +336,32 @@ function WebProjectRow({
                           </linearGradient>
                         </defs>
                         <path
-                          d="M0,35 Q15,30 25,20 T50,15 T75,8 T100,4 L100,40 L0,40 Z"
+                          d="M0,32 Q15,24 28,28 T54,18 T78,12 T100,6 L100,40 L0,40 Z"
                           fill={`url(#grad-${index})`}
                         />
                         <path
-                          d="M0,35 Q15,30 25,20 T50,15 T75,8 T100,4"
+                          d="M0,32 Q15,24 28,28 T54,18 T78,12 T100,6"
                           fill="none"
                           stroke={theme.accent}
                           strokeWidth="2"
                         />
-                        <circle cx="100" cy="4" r="3" fill="#ffffff" />
+                        <circle cx="100" cy="6" r="3" fill="#ffffff" />
                       </svg>
                     </div>
 
-                    {/* Miniature Cards */}
+                    {/* Miniature Feature Cards */}
                     <div className="grid grid-cols-3 gap-2.5">
                       <div className="p-2 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                        <span className="text-[0.58rem] font-mono text-[#71717a]">LATENCY</span>
-                        <div className="text-xs font-bold text-white mt-0.5">11ms</div>
+                        <span className="text-[0.58rem] font-mono text-[#71717a]">EXPENSES</span>
+                        <div className="text-xs font-bold text-white mt-0.5">Quick Log</div>
                       </div>
                       <div className="p-2 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                        <span className="text-[0.58rem] font-mono text-[#71717a]">STACK</span>
-                        <div className="text-xs font-bold text-white mt-0.5 truncate">
-                          {project.technologies[0]}
-                        </div>
+                        <span className="text-[0.58rem] font-mono text-[#71717a]">BUDGETS</span>
+                        <div className="text-xs font-bold text-white mt-0.5">Smart Caps</div>
                       </div>
                       <div className="p-2 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                        <span className="text-[0.58rem] font-mono text-[#71717a]">UPTIME</span>
-                        <div className="text-xs font-bold text-[#27c93f] mt-0.5">99.98%</div>
+                        <span className="text-[0.58rem] font-mono text-[#71717a]">INSIGHTS</span>
+                        <div className="text-xs font-bold text-[#10b981] mt-0.5">Clear Charts</div>
                       </div>
                     </div>
                   </div>

@@ -17,7 +17,7 @@ export const siteConfig = {
   aboutStatement:
     "I build visual experiences that live between storytelling, motion and design.",
   aboutParagraph:
-    "With a passion for video editing and motion graphics, I create work that moves — literally and emotionally. Whether it's a cinematic VFX edit, eSports broadcast intro, or gaming highlights, I focus on craft, detail, and the feeling of the final experience.",
+    "With a passion for video editing and motion graphics, I create work that moves — literally and emotionally. Whether it's a startup reel, brand collaboration, or cinematic VFX edit, I focus on craft, detail, and the feeling of the final experience.",
   email: "your@email.com", // ← REPLACE with your real email
   availability: "AVAILABLE FOR SELECT PROJECTS",
 };
@@ -44,51 +44,51 @@ export interface VideoProject {
 export const videoProjects: VideoProject[] = [
   {
     id: "v1",
-    title: "Dr. Strange VFX Edit",
-    category: "Cinematic & VFX",
+    title: "Business Startup Reel",
+    category: "Brand & Motion Graphics",
     description:
-      "High-octane Doctor Strange fandom edit featuring seamless visual effects, dynamic speed ramping, 3D Effects and custom color grading.",
-    videoUrl: "/videos/dr-strange.mp4",
+      "Startup concept reel (Pahini) documenting a bold 30-day challenge — calling customers until reaching 1,000 rejections. Crafted with kinetic typography, clean motion graphics, and smooth narrative pacing.",
+    videoUrl: "/videos/business-startup-reel.mp4",
     thumbnail: "",
-    duration: "0:25",
-    year: "2025",
-    tools: ["Premiere Pro", "After Effects", "VFX", "Sound Design"],
+    duration: "0:36",
+    year: "2026",
+    tools: ["Premiere Pro", "After Effects", "Typography", "Motion Graphics"],
   },
   {
     id: "v2",
-    title: "Esports Tournament Intro",
-    category: "Motion / Broadcast Intro",
+    title: "ZOUK Collaboration Reel",
+    category: "Brand Collaboration",
     description:
-      "High-energy eSports broadcast intro featuring kinetic typography, glitch effects, and intense audio synchronization.",
-    videoUrl: "/videos/esports-intro.mp4",
+      "Aesthetic brand collaboration reel created for ZOUK, the renowned handbag label. Blended refined visual styling, subtle motion graphics, and crisp pacing with timely delivery.",
+    videoUrl: "/videos/zouk-reel.mp4",
     thumbnail: "",
-    duration: "0:30",
-    year: "2025",
-    tools: ["After Effects", "Kinetic Type", "Sound Design", "Motion Graphics"],
+    duration: "0:53",
+    year: "2026",
+    tools: ["Premiere Pro", "After Effects", "Motion Graphics", "Color Grading"],
   },
   {
     id: "v3",
-    title: "Funny Gaming Highlights",
-    category: "Gaming Content Edit",
+    title: "Channel Opener",
+    category: "Motion Design / Opener",
     description:
-      "Fast-paced gaming edit filled with comedic timing, dynamic zoom cuts, meme edits, and engaging sound FX.",
-    videoUrl: "/videos/funny-gaming-video.mp4",
+      "Sleek channel opener featuring bold branding, 3D motion elements, and tight synchronization to an energetic soundtrack.",
+    videoUrl: "/videos/gaming-intro.mp4",
     thumbnail: "",
-    duration: "1:45",
+    duration: "0:13",
     year: "2025",
-    tools: ["Premiere Pro", "Meme Edits", "Pacing & Rhythm", "Sound FX"],
+    tools: ["After Effects", "Logo Animation", "Sound Design", "3D Motion"],
   },
   {
     id: "v4",
-    title: "Gaming Channel Opener",
-    category: "Motion Design / Opener",
+    title: "Dr. Strange VFX Edit",
+    category: "Cinematic & VFX",
     description:
-      "Sleek gaming opener with bold neon branding, 3D elements, and smooth sync to energetic audio tracks.",
-    videoUrl: "/videos/gaming-intro.mp4",
+      "High-octane Doctor Strange fandom edit featuring seamless visual effects, dynamic speed ramping, 3D effects, and custom color grading.",
+    videoUrl: "/videos/dr-strange.mp4",
     thumbnail: "",
-    duration: "0:20",
+    duration: "0:23",
     year: "2025",
-    tools: ["After Effects", "Logo Animation", "Sound Design", "3D Motion"],
+    tools: ["Premiere Pro", "After Effects", "VFX", "Sound Design"],
   },
   {
     id: "v5",
@@ -98,7 +98,7 @@ export const videoProjects: VideoProject[] = [
       "Creative visual showcase combining abstract 2D/3D graphic design, fluid transitions, and modern vector animations.",
     videoUrl: "/videos/graphics-video.mp4",
     thumbnail: "",
-    duration: "1:15",
+    duration: "0:45",
     year: "2025",
     tools: ["After Effects", "Cinema 4D", "Visual FX", "Graphic Design"],
   },
@@ -125,35 +125,14 @@ export interface WebProject {
 export const webProjects: WebProject[] = [
   {
     id: "w1",
-    title: "Website One",
-    category: "Web Development",
+    title: "Nomi — Expense Tracker",
+    category: "Personal Finance Web App",
     description:
-      "A responsive, interactive website built with modern web technologies.",
-    url: "https://example.com", // ← REPLACE
-    image: "/screenshots/web-1.jpg", // ← REPLACE
-    technologies: ["React", "Next.js", "Tailwind CSS"],
-    year: "2025",
-  },
-  {
-    id: "w2",
-    title: "Website Two",
-    category: "Web Development",
-    description: "Creative portfolio designed and developed from scratch.",
-    url: "https://example.com", // ← REPLACE
-    image: "/screenshots/web-2.jpg", // ← REPLACE
-    technologies: ["HTML", "CSS", "JavaScript"],
-    year: "2025",
-  },
-  {
-    id: "w3",
-    title: "Website Three",
-    category: "Web Development",
-    description:
-      "Interactive web experience with custom animations and transitions.",
-    url: "https://example.com", // ← REPLACE
-    image: "/screenshots/web-3.jpg", // ← REPLACE
-    technologies: ["React", "Framer Motion", "TypeScript"],
-    year: "2024",
+      "A clean, modern expense tracker built to help users effortlessly log daily spending, monitor budgets, and gain clear insights into their personal finances.",
+    url: "https://nomi-finance.vercel.app/",
+    image: "",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    year: "2026",
   },
 ];
 
@@ -265,6 +244,7 @@ export const socialLinks: SocialLink[] = [
 
 export const navLinks = [
   { label: "WORK", href: "#work" },
+  { label: "WEBSITES", href: "#websites" },
   { label: "ABOUT", href: "#about" },
   { label: "CONTACT", href: "#contact" },
 ];

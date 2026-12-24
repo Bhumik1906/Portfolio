@@ -21,7 +21,7 @@ export default function Home() {
           <Hero />
           <About />
           <VideoSection />
-          {/* <WebShowcase /> - hidden for now */}
+          <WebShowcase />
           <Skills />
           <Process />
           <Contact />
