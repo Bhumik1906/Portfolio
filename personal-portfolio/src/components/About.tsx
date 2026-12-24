@@ -10,16 +10,15 @@ function AnimatedStat({ stat, inView }: { stat: StatItem; inView: boolean }) {
 
   useEffect(() => {
     if (!inView) return;
-    const prefersReduced =
+    if (
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setDisplay(stat.value);
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
     let start: number | null = null;
-    const duration = 900;
+    const duration = 800;
     let rafId = 0;
 
     const step = (ts: number) => {
@@ -27,12 +26,9 @@ function AnimatedStat({ stat, inView }: { stat: StatItem; inView: boolean }) {
       const progress = Math.min((ts - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       setDisplay(Math.round(eased * stat.value));
-      if (progress < 1) {
-        rafId = requestAnimationFrame(step);
-      }
+      if (progress < 1) rafId = requestAnimationFrame(step);
     };
 
-    setDisplay(0);
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
   }, [inView, stat.value]);
@@ -43,16 +39,18 @@ function AnimatedStat({ stat, inView }: { stat: StatItem; inView: boolean }) {
       : String(display);
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-mono">
+    <div className="pt-5 border-t border-[#111318]/15">
+      <div className="font-serif-display text-4xl sm:text-5xl text-[#0F5C4D] leading-none">
         {formatted}
-        <span className="text-[#6c63ff]">{stat.suffix}</span>
+        {stat.suffix}
       </div>
-      <div className="text-sm font-semibold text-[#e2e8f0] tracking-tight">
+      <div className="text-sm font-semibold text-[#111318] mt-2">
         {stat.label}
       </div>
       {stat.sublabel && (
-        <div className="text-xs font-mono text-[#71717a]">{stat.sublabel}</div>
+        <div className="text-xs font-mono text-[#6B7280] mt-0.5">
+          {stat.sublabel}
+        </div>
       )}
     </div>
   );
@@ -61,96 +59,54 @@ function AnimatedStat({ stat, inView }: { stat: StatItem; inView: boolean }) {
 export default function About() {
   const ref = useRef<HTMLElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const isInView = useInView(ref, { once: true, margin: "-60px" });
   const statsInView = useInView(statsRef, { once: true, margin: "-40px" });
 
   return (
     <section
       id="about"
       ref={ref}
-      className="section-padding relative border-t border-white/[0.06]"
+      className="section-padding border-b border-[#111318]/12"
     >
       <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-4"
-        >
-          <span className="text-xs font-mono tracking-[0.25em] text-[#818cf8] uppercase block">
-            01 / ABOUT
-          </span>
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-4">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-[0.72rem] font-mono tracking-[0.14em] text-[#0F5C4D] font-medium uppercase">
+                01 / About
+              </span>
+              <span className="h-[1px] w-8 bg-[#0F5C4D]/30" />
+            </div>
+            <h2 className="font-serif-display text-[clamp(2.2rem,4vw,3.3rem)] leading-[1.04] text-[#111318]">
+              Engineering meets <span className="italic">business context.</span>
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Editorial Intro */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-8"
           >
-            <h2 className="text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.12] tracking-[-0.03em] text-white max-w-3xl mb-8">
-              Technical reasoning, business context, and visual communication.
-            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-[0.98rem] text-[#4B5262] leading-[1.75]">
+              {personalInfo.aboutParagraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
 
-            <div className="space-y-5 text-base md:text-lg text-[#94a3b8] leading-[1.78] max-w-[700px] font-normal">
-              {personalInfo.aboutParagraphs.map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
+            <div
+              ref={statsRef}
+              className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8"
+            >
+              {professionalStats.map((stat) => (
+                <AnimatedStat
+                  key={stat.label}
+                  stat={stat}
+                  inView={statsInView}
+                />
               ))}
             </div>
           </motion.div>
-
-          {/* Academic & Identity Metadata Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0 lg:pl-10 space-y-6"
-          >
-            <div>
-              <span className="text-[0.68rem] font-mono tracking-[0.2em] text-[#71717a] uppercase block mb-1">
-                University
-              </span>
-              <p className="text-sm font-semibold text-white">
-                {personalInfo.university}
-              </p>
-              <p className="text-xs text-[#94a3b8] mt-0.5">
-                {personalInfo.degree} · {personalInfo.branch}
-              </p>
-              <p className="text-xs font-mono text-[#6c63ff] mt-1">
-                {personalInfo.academicDuration}
-              </p>
-            </div>
-
-            <div className="pt-5 border-t border-white/[0.06]">
-              <span className="text-[0.68rem] font-mono tracking-[0.2em] text-[#71717a] uppercase block mb-1">
-                Location
-              </span>
-              <p className="text-sm font-medium text-[#e2e8f0]">
-                {personalInfo.location}
-              </p>
-            </div>
-
-            <div className="pt-5 border-t border-white/[0.06]">
-              <span className="text-[0.68rem] font-mono tracking-[0.2em] text-[#71717a] uppercase block mb-2">
-                Core Focus
-              </span>
-              <p className="text-sm text-[#94a3b8] leading-relaxed">
-                Software Development · Business Automation · FinTech · Video Editing &amp; Motion Design
-              </p>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Compact Animated Professional Statistics */}
-        <div
-          ref={statsRef}
-          className="mt-16 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12"
-        >
-          {professionalStats.map((stat) => (
-            <AnimatedStat key={stat.label} stat={stat} inView={statsInView} />
-          ))}
         </div>
       </Container>
     </section>

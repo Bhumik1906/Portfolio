@@ -4,26 +4,20 @@ import { personalInfo, socialLinks } from "@/data/personal";
 import Container from "@/components/ui/Container";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="border-t border-white/[0.06] bg-[#030306] py-14">
-      <Container className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <footer className="border-t border-[#111318]/12 py-12 bg-[#F7F5F0]">
+      <Container className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <span className="font-bold tracking-[0.18em] text-lg text-white">
-            {personalInfo.displayName}
+          <span className="font-serif-display text-2xl text-[#111318] leading-none">
+            {personalInfo.fullName}
           </span>
-          <p className="text-xs text-[#8e8e9e] mt-1.5 font-mono tracking-[0.16em]">
-            {personalInfo.identityLine}
-          </p>
-          <p className="text-[0.7rem] text-[#64748b] mt-1 font-mono">
-            {personalInfo.location}
+          <p className="text-[0.7rem] text-[#4B5262] mt-1 font-mono uppercase tracking-[0.14em]">
+            {personalInfo.identityLine} · {personalInfo.location}
           </p>
         </div>
 
-        {/* Social & Email Row */}
         <div className="flex flex-wrap items-center gap-6">
           {socialLinks.map((social) => (
             <a
@@ -31,29 +25,30 @@ export default function Footer() {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-[#8e8e9e] hover:text-white transition-colors link-underline"
+              className="text-xs font-mono text-[#4B5262] hover:text-[#0F5C4D] transition-colors link-underline"
             >
               {social.label} ↗
             </a>
           ))}
           <a
-            href={`mailto:${personalInfo.email}`}
-            className="text-xs font-mono text-[#8e8e9e] hover:text-white transition-colors link-underline"
+            href={personalInfo.videoPortfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-mono text-[#0F5C4D] hover:underline underline-offset-4"
           >
-            Email ↗
+            Video Portfolio ↗
           </a>
         </div>
 
-        <div className="flex items-center gap-5">
-          <div className="text-xs text-[#64748b] font-mono">
+        <div className="flex items-center gap-4">
+          <span className="text-xs text-[#6B7280] font-mono">
             &copy; {new Date().getFullYear()} {personalInfo.fullName}
-          </div>
-
+          </span>
           <button
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="w-9 h-9 rounded-full border border-white/10 hover:border-white/30 flex items-center justify-center text-white/60 hover:text-white transition-colors text-xs"
+            className="w-9 h-9 rounded-md border border-[#111318]/20 hover:bg-[#111318] hover:text-white flex items-center justify-center text-[#111318] transition-colors text-xs"
           >
             ↑
           </button>

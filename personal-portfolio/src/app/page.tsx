@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Navigation from "@/components/Navigation";
-import CustomCursor from "@/components/CustomCursor";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import WorkShowcase from "@/components/WorkShowcase";
@@ -23,8 +22,7 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#050505] text-[#f5f5f5] selection:bg-[#6c63ff]/30">
-        <CustomCursor />
+      <div className="relative min-h-screen bg-[#F7F5F0] text-[#111318] selection:bg-[#0F5C4D] selection:text-white">
         <Navigation />
 
         <main className="relative z-10">

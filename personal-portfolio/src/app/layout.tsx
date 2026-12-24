@@ -14,15 +14,12 @@ export const metadata: Metadata = {
     "Explore Bhumik Shah's portfolio featuring software development, business automation, financial technology interests, video editing and motion graphics.",
   keywords: [
     "Bhumik Shah",
-    "Bhumik",
     "Computer Science and Business Systems",
     "PDEU",
     "Software Development",
     "Robotic Process Automation",
     "FinTech",
     "Web Development",
-    "Video Editor",
-    "Motion Designer",
     "Vadodara",
   ],
   authors: [{ name: personalInfo.fullName, url: personalInfo.portfolioUrl }],
@@ -75,8 +72,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#050505] text-[#f5f5f5] min-h-screen">
+    <html lang="en">
+      <body className="bg-[#F7F5F0] text-[#111318] min-h-screen antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

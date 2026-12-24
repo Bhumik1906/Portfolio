@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { softwareProjects, SoftwareProject } from "@/data/projects";
 import { personalInfo } from "@/data/personal";
 import Container from "@/components/ui/Container";
@@ -29,38 +29,38 @@ export default function WorkShowcase({
   return (
     <section
       id="work"
-      className="section-padding relative border-t border-white/[0.06] overflow-hidden"
+      className="section-padding border-b border-[#111318]/12"
     >
       <Container>
         <SectionHeader
-          eyebrow="02 / SELECTED WORK"
-          title="SOFTWARE PROJECTS"
-          description="Web applications and hackathon builds focused on practical utility, clean architecture, and thoughtful user experience."
+          eyebrow="02 / Selected Work"
+          title="Software Projects"
+          description="Practical web applications and hackathon builds engineered with clean architecture, clarity, and responsive design."
         />
 
-        <div className="flex flex-col divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        {/* Two-column editorial project grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {visibleSoftware.map((project, index) => (
-            <SoftwareProjectRow
+            <ProjectCard
               key={project.id}
               project={project}
               index={index}
-              total={visibleSoftware.length}
               onOpenCaseStudy={() => setActiveCaseStudy(project)}
             />
           ))}
         </div>
 
-        {/* Clean cross-link to the separate Video Editing Portfolio */}
-        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        {/* Dedicated Video Portfolio Banner */}
+        <div className="mt-12 p-7 sm:p-9 rounded-xl bg-[#111318] text-[#F7F5F0] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <span className="text-[0.68rem] font-mono tracking-[0.2em] uppercase text-[#10b981] block mb-1.5">
+            <span className="text-[0.68rem] font-mono uppercase tracking-[0.16em] text-[#8AD1C1] block mb-2">
               Separate Creative Portfolio
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h3 className="font-serif-display text-3xl sm:text-4xl leading-none">
               Video Editing &amp; Motion Graphics
             </h3>
-            <p className="text-sm text-[#94a3b8] mt-1 max-w-xl">
-              My commercial reels, brand collaborations, VFX edits, and motion design work live on a dedicated portfolio site.
+            <p className="text-sm text-[#D1D5DB] mt-2.5 max-w-xl leading-relaxed">
+              Commercial startup reels, brand collaborations, VFX edits, and motion design work are showcased on a dedicated dark cinema portfolio.
             </p>
           </div>
 
@@ -68,10 +68,9 @@ export default function WorkShowcase({
             href={personalInfo.videoPortfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor="OPEN"
-            className="h-11 px-6 shrink-0 rounded-full bg-white text-black font-semibold text-xs tracking-wider uppercase inline-flex items-center gap-2 hover:bg-white/90 transition-all self-start sm:self-center"
+            className="h-11 px-6 shrink-0 rounded-md bg-[#F7F5F0] hover:bg-white text-[#111318] text-xs font-semibold tracking-wide uppercase inline-flex items-center gap-2 transition-colors self-start md:self-center"
           >
-            <span>Visit Video Portfolio</span>
+            <span>Visit bhumik1906.vercel.app</span>
             <span>↗</span>
           </a>
         </div>
@@ -85,299 +84,186 @@ export default function WorkShowcase({
   );
 }
 
-function SoftwareProjectRow({
+function ProjectCard({
   project,
   index,
-  total,
   onOpenCaseStudy,
 }: {
   project: SoftwareProject;
   index: number;
-  total: number;
   onOpenCaseStudy: () => void;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const windowRef = useRef<HTMLDivElement>(null);
-  const [activeTab, setActiveTab] = useState<"desktop" | "mobile">("desktop");
-  const isReversed = index % 2 === 1;
-  const projectNumber = String(index + 1).padStart(2, "0");
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current || !windowRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const rotX = ((y - rect.height / 2) / (rect.height / 2)) * -2;
-    const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 2.5;
-    windowRef.current.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.01, 1.01, 1.01)`;
-  };
-
-  const handleMouseLeave = () => {
-    if (windowRef.current) {
-      windowRef.current.style.transform =
-        "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-    }
-  };
+  const [view, setView] = useState<"desktop" | "mobile">("desktop");
 
   return (
-    <div
+    <article
       id={`project-${project.slug}`}
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="group relative py-14 sm:py-20 transition-colors duration-300"
-      style={{ perspective: 1200 }}
+      className="bg-white border border-[#111318]/12 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-[0_12px_40px_rgba(17,19,24,0.06)]"
     >
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl"
-        style={{
-          background: `radial-gradient(ellipse at ${isReversed ? "30%" : "70%"} 50%, ${project.accent}22, transparent 70%)`,
-        }}
-      />
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center relative z-10">
+      {/* Preview Frame */}
+      <div className="bg-[#EFECE4] border-b border-[#111318]/10 p-5 sm:p-6">
         <div
-          className={`order-1 ${
-            isReversed
-              ? "lg:order-2 lg:col-span-5 lg:pl-4"
-              : "lg:order-1 lg:col-span-5 lg:pr-4"
-          } flex flex-col items-start`}
+          className={`mx-auto rounded-lg overflow-hidden border border-[#111318]/15 bg-white transition-all duration-300 ${
+            view === "mobile" ? "max-w-[240px]" : "w-full"
+          }`}
         >
-          <div className="flex items-center gap-3 mb-3">
-            <span
-              className="text-xs font-mono font-bold tracking-widest"
-              style={{ color: project.accent }}
-            >
-              {projectNumber} // {String(total).padStart(2, "0")}
+          {/* Minimal Browser Bar */}
+          <div className="h-8 px-3 bg-[#F5F4F0] border-b border-[#111318]/10 flex items-center justify-between gap-2 text-[0.62rem] font-mono text-[#6B7280]">
+            <div className="flex items-center gap-1">
+              <span className="w-2 h-2 rounded-full bg-[#D1D5DB]" />
+              <span className="w-2 h-2 rounded-full bg-[#D1D5DB]" />
+              <span className="w-2 h-2 rounded-full bg-[#D1D5DB]" />
+            </div>
+            <span className="truncate">
+              {project.url?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
             </span>
-            <span className="w-6 h-[1px] bg-white/20" />
-            <span className="text-xs font-mono tracking-widest uppercase text-[#888899]">
-              {project.status}
-            </span>
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setView("desktop")}
+                className={`px-1.5 py-0.5 rounded ${
+                  view === "desktop"
+                    ? "bg-[#111318] text-white"
+                    : "text-[#6B7280] hover:text-[#111318]"
+                }`}
+              >
+                Web
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("mobile")}
+                className={`px-1.5 py-0.5 rounded ${
+                  view === "mobile"
+                    ? "bg-[#111318] text-white"
+                    : "text-[#6B7280] hover:text-[#111318]"
+                }`}
+              >
+                App
+              </button>
+            </div>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl lg:text-[2.3rem] font-bold text-white tracking-tight mb-2">
+          {project.previewType === "image" && project.previewImage ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`block overflow-hidden bg-[#F7F5F0] ${
+                view === "mobile" ? "aspect-[9/14]" : "aspect-[16/10]"
+              }`}
+            >
+              <img
+                src={project.previewImage}
+                alt={`${project.title} preview`}
+                loading="lazy"
+                className="w-full h-full object-cover object-top"
+              />
+            </a>
+          ) : (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex flex-col justify-between p-5 bg-[#FAFBF9] ${
+                view === "mobile" ? "aspect-[9/14]" : "aspect-[16/10]"
+              }`}
+            >
+              <div className="flex items-center justify-between text-[0.65rem] font-mono">
+                <span className="font-semibold text-[#111318] tracking-wider">
+                  NOMI FINANCE
+                </span>
+                <span className="px-2 py-0.5 rounded bg-[#E8F2EF] text-[#0F5C4D]">
+                  Calm Tech
+                </span>
+              </div>
+
+              <div className="my-auto py-3">
+                <div className="font-serif-display text-2xl sm:text-3xl leading-tight text-[#111318]">
+                  Minimalist expense tracker &amp; bill splitter.
+                </div>
+                <p className="text-xs text-[#4B5262] mt-2 leading-relaxed">
+                  Equal, exact, percentage, and custom splits computed in integer minor units (paise/cents) for penny-perfect accuracy.
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-[#111318]/10 flex items-center justify-between text-[0.65rem] font-mono text-[#6B7280]">
+                <span>Next.js 16 · Supabase</span>
+                <span className="text-[#0F5C4D]">Open ↗</span>
+              </div>
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Card Body */}
+      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+        <div>
+          <div className="flex items-center justify-between gap-2 text-[0.7rem] font-mono mb-2.5">
+            <span className="text-[#0F5C4D] font-medium">
+              {String(index + 1).padStart(2, "0")} — {project.status}
+            </span>
+            <span className="text-[#6B7280]">{project.year}</span>
+          </div>
+
+          <h3 className="font-serif-display text-3xl text-[#111318] leading-tight">
             {project.title}
           </h3>
+          <p className="text-xs font-mono text-[#6B7280] mt-1 mb-4">
+            {project.category}
+          </p>
 
-          <div
-            className="text-xs font-mono tracking-wider uppercase mb-4"
-            style={{ color: project.accent }}
-          >
-            // {project.category}
-          </div>
-
-          <p className="text-sm md:text-base text-[#94a3b8] leading-relaxed mb-6 max-w-md">
+          <p className="text-sm text-[#4B5262] leading-relaxed mb-5">
             {project.description}
           </p>
 
-          <div className="mb-7 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 mb-6">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="text-xs px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[#cbd5e1] font-mono group-hover:border-white/20 transition-colors"
+                className="text-[0.7rem] font-mono px-2.5 py-1 rounded bg-[#F3F1EC] text-[#374151]"
               >
                 {tech}
               </span>
             ))}
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {project.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="VISIT"
-                className="h-11 px-6 rounded-full bg-white text-black font-semibold text-xs tracking-wider uppercase inline-flex items-center gap-2 hover:bg-white/90 transition-all"
-              >
-                <span>Live Site</span>
-                <span>↗</span>
-              </a>
-            )}
-
-            {project.caseStudy && (
-              <button
-                type="button"
-                onClick={onOpenCaseStudy}
-                data-cursor="READ"
-                className="h-11 px-5 rounded-full border border-white/20 hover:border-white/45 bg-white/[0.03] hover:bg-white/[0.08] text-white text-xs font-mono tracking-wider uppercase transition-all"
-              >
-                Case Study
-              </button>
-            )}
-
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="CODE"
-                className="h-11 px-4 rounded-full border border-white/10 hover:border-white/30 text-[#cbd5e1] hover:text-white text-xs font-mono tracking-wider transition-all inline-flex items-center gap-1.5"
-              >
-                <span>GitHub</span>
-                <span>↗</span>
-              </a>
-            )}
-          </div>
         </div>
 
-        <div
-          className={`order-2 ${
-            isReversed ? "lg:order-1 lg:col-span-7" : "lg:order-2 lg:col-span-7"
-          }`}
-        >
-          <div
-            ref={windowRef}
-            className={`relative w-full mx-auto rounded-2xl overflow-hidden bg-[#0a0a10] border border-white/10 shadow-2xl group-hover:border-white/25 transition-all duration-300 ${
-              activeTab === "mobile"
-                ? "max-w-[320px] aspect-[9/14]"
-                : "aspect-[16/10]"
-            }`}
-            style={{
-              transformStyle: "preserve-3d",
-              transition:
-                "transform 0.25s ease-out, border-color 0.3s ease, max-width 0.35s ease",
-            }}
-          >
-            <div className="h-[40px] px-4 bg-[#111118] border-b border-white/[0.08] flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-              </div>
+        <div className="pt-5 border-t border-[#111318]/10 flex flex-wrap items-center gap-2.5">
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-9 px-4 rounded-md bg-[#111318] hover:bg-[#0F5C4D] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>Live Site</span>
+              <span>↗</span>
+            </a>
+          )}
 
-              <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/5 text-[0.65rem] font-mono text-[#888899] truncate">
-                <span className="text-white/30">🔒</span>
-                <span className="truncate">
-                  {project.url?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                </span>
-              </div>
+          {project.caseStudy && (
+            <button
+              type="button"
+              onClick={onOpenCaseStudy}
+              className="h-9 px-4 rounded-md border border-[#111318]/20 hover:border-[#111318] text-[#111318] text-xs font-medium transition-colors"
+            >
+              Case Study
+            </button>
+          )}
 
-              <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("desktop")}
-                  className={`px-2 py-0.5 rounded text-[0.6rem] font-mono transition-colors ${
-                    activeTab === "desktop"
-                      ? "bg-white/10 text-white"
-                      : "text-white/40 hover:text-white/70"
-                  }`}
-                >
-                  Web
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("mobile")}
-                  className={`px-2 py-0.5 rounded text-[0.6rem] font-mono transition-colors ${
-                    activeTab === "mobile"
-                      ? "bg-white/10 text-white"
-                      : "text-white/40 hover:text-white/70"
-                  }`}
-                >
-                  App
-                </button>
-              </div>
-            </div>
-
-            {project.previewType === "image" && project.previewImage ? (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="PLAY"
-                className="block h-[calc(100%-40px)] relative overflow-hidden bg-[#050508]"
-              >
-                <img
-                  src={project.previewImage}
-                  alt={`${project.title} live interface preview`}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                />
-              </a>
-            ) : (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="VISIT"
-                className="h-[calc(100%-40px)] bg-[#07070c] overflow-hidden flex flex-col justify-between p-5 sm:p-7 relative"
-              >
-                <div
-                  className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-32 rounded-full blur-3xl pointer-events-none opacity-30 group-hover:opacity-55 transition-opacity"
-                  style={{ backgroundColor: project.accent }}
-                />
-
-                <div className="flex justify-between items-center relative z-10 pb-3 border-b border-white/[0.06]">
-                  <span className="text-xs font-mono font-bold tracking-wider text-white">
-                    {project.title.toUpperCase()}
-                  </span>
-                  <span
-                    className="text-[0.62rem] font-mono px-2 py-0.5 rounded border"
-                    style={{
-                      color: project.accent,
-                      backgroundColor: `${project.accent}15`,
-                      borderColor: `${project.accent}30`,
-                    }}
-                  >
-                    CALM FINANCE
-                  </span>
-                </div>
-
-                <div className="relative z-10 my-auto py-3">
-                  <span className="text-[0.6rem] font-mono text-[#71717a] uppercase tracking-wider block">
-                    SPLIT MODES · INTEGER MINOR UNITS
-                  </span>
-                  <div className="text-lg sm:text-2xl font-bold text-white tracking-tight mt-1">
-                    Minimalist Expense Tracker &amp; Bill Splitter
-                  </div>
-                  <p className="text-xs text-[#94a3b8] mt-2 leading-relaxed max-w-sm">
-                    Equal, exact, percentage, or custom shares with penny-perfect math calculated in paise/cents.
-                  </p>
-
-                  <div
-                    className={`mt-5 grid gap-2.5 ${
-                      activeTab === "mobile" ? "grid-cols-1" : "grid-cols-3"
-                    }`}
-                  >
-                    <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                      <span className="text-[0.58rem] font-mono text-[#71717a]">
-                        MATH
-                      </span>
-                      <div className="text-xs font-bold text-white mt-0.5">
-                        Integer Units
-                      </div>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                      <span className="text-[0.58rem] font-mono text-[#71717a]">
-                        BACKEND
-                      </span>
-                      <div className="text-xs font-bold text-white mt-0.5">
-                        Supabase
-                      </div>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                      <span className="text-[0.58rem] font-mono text-[#71717a]">
-                        UI
-                      </span>
-                      <div className="text-xs font-bold text-[#10b981] mt-0.5">
-                        Calm Tech
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex justify-between items-center text-[0.68rem] font-mono text-[#71717a] pt-3 border-t border-white/[0.06] relative z-10">
-                  <span className="group-hover:text-white transition-colors">
-                    LAUNCH DEMO ↗
-                  </span>
-                  <span>NEXT.JS 16 · TS</span>
-                </div>
-              </a>
-            )}
-          </div>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-9 px-3 text-xs font-mono text-[#525866] hover:text-[#0F5C4D] transition-colors inline-flex items-center gap-1 ml-auto"
+            >
+              <span>GitHub</span>
+              <span>↗</span>
+            </a>
+          )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
