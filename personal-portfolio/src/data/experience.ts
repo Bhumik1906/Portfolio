@@ -72,7 +72,7 @@ export const experiences: ExperienceItem[] = [
     organisation: "Video Graphics Association (VGA), PDEU",
     type: "University Club",
     location: "Gandhinagar, Gujarat, India",
-    duration: "", // Add confirmed duration here
+    duration: "June 2025 – December 2025 (6 mos)",
     description:
       "Contributed to the visual communication and event coverage of university initiatives through promotional content, video editing and collaborative creative production.",
     contributions: [

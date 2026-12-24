@@ -1,30 +1,34 @@
-export interface ResearchEntry {
-  id: string;
-  title: string;
-  area: string;
-  status: string;
-  summary: string;
-  visible: boolean;
+export interface CurrentlyGroup {
+  label: "Building" | "Learning" | "Exploring";
+  items: string[];
 }
 
-export const currentlyExploring: string[] = [
-  "Financial Technology",
-  "Artificial Intelligence",
-  "Financial Fraud Detection",
-  "Business Automation",
-  "Software Development",
-  "Entrepreneurship",
-  "Financial Markets",
-];
+export const currentlyLastUpdated = "December 2026";
 
-// Future research entries — keep `visible: false` until verified findings exist
-export const researchEntries: ResearchEntry[] = [
+export const currentlyGroups: CurrentlyGroup[] = [
   {
-    id: "res-cognisense",
-    title: "CogniSense",
-    area: "Artificial Intelligence",
-    status: "Planned",
-    summary: "",
-    visible: false,
+    label: "Building",
+    items: [
+      "Software projects focused on practical everyday problems",
+      "Personal finance & web utility interfaces",
+    ],
+  },
+  {
+    label: "Learning",
+    items: [
+      "Data Structures & Algorithms",
+      "Python & Java fundamentals",
+      "Backend architecture & REST APIs",
+    ],
+  },
+  {
+    label: "Exploring",
+    items: [
+      "Financial Technology",
+      "Financial Fraud Detection",
+      "Business Automation",
+      "Financial Markets",
+      "Entrepreneurship",
+    ],
   },
 ];

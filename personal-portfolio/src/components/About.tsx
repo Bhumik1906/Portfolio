@@ -73,7 +73,7 @@ export default function About() {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3 mb-3">
               <span className="text-[0.72rem] font-mono tracking-[0.14em] text-[#0F5C4D] font-medium uppercase">
-                01 / About
+                04 / About
               </span>
               <span className="h-[1px] w-8 bg-[#0F5C4D]/30" />
             </div>

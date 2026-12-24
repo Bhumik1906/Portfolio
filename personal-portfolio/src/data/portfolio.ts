@@ -1,10 +1,10 @@
-// Re-export central portfolio configuration from modular data files.
+// Compatibility re-exports for centralized portfolio data.
 export { personalInfo, socialLinks, navLinks, professionalStats } from "./personal";
-export { softwareProjects, videoProjects } from "./projects";
-export type { SoftwareProject, VideoProject, CaseStudy } from "./projects";
+export { softwareProjects, getPublishedProjects, getProjectBySlug } from "./projects";
+export type { SoftwareProject, CaseStudy, ProjectStatus } from "./projects";
 export { experiences } from "./experience";
-export { skillCategories, skillLevelMeta } from "./skills";
+export { skillCategories, skillTierMeta } from "./skills";
 export { educationItems } from "./education";
 export { achievements } from "./achievements";
 export { certifications } from "./certifications";
-export { currentlyExploring, researchEntries } from "./research";
+export { currentlyGroups, currentlyLastUpdated } from "./research";

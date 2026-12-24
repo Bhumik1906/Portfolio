@@ -13,42 +13,43 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="pt-[124px] pb-16 md:pt-[152px] md:pb-24 border-b border-[#111318]/12"
+      className="pt-[108px] pb-12 md:pt-[124px] md:pb-16 border-b border-[#111318]/12"
     >
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-end">
-          {/* Left Editorial Column */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          {/* Left Editorial Intro */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-8"
           >
-            <div className="inline-flex items-center gap-2.5 mb-7 text-xs font-mono text-[#0F5C4D]">
-              <span className="w-2 h-2 rounded-full bg-[#0F5C4D]" />
+            <div className="inline-flex items-center gap-2.5 mb-5 text-xs font-mono text-[#0F5C4D]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0F5C4D]" />
               <span className="uppercase tracking-[0.14em]">
-                Vadodara, India · B.Tech CSBS (2024–2028)
+                {personalInfo.location} · {personalInfo.universityShort} ({personalInfo.academicDuration})
               </span>
             </div>
 
-            <h1 className="font-serif-display text-[clamp(3.2rem,8.4vw,6.8rem)] leading-[0.94] tracking-[-0.025em] text-[#111318]">
-              Bhumik Shah
-              <span className="block italic text-[#0F5C4D] mt-1">
-                Technology, business &amp; design.
-              </span>
+            <h1 className="font-serif-display text-[clamp(3.2rem,8vw,6.2rem)] leading-[0.94] tracking-[-0.025em] text-[#111318]">
+              {personalInfo.fullName}
             </h1>
 
-            <p className="mt-7 text-base md:text-lg text-[#4B5262] leading-relaxed max-w-[600px]">
+            <p className="mt-4 font-serif-display text-[clamp(1.65rem,3.4vw,2.6rem)] leading-[1.12] text-[#0F5C4D] italic max-w-2xl">
+              {personalInfo.heroHeadlineLine1} {personalInfo.heroHeadlineLine2}
+            </p>
+
+            <p className="mt-5 text-[0.98rem] md:text-[1.06rem] text-[#4B5262] leading-relaxed max-w-[580px]">
               {personalInfo.heroDescription}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => scrollTo("#work")}
-                className="h-12 px-7 rounded-md bg-[#111318] hover:bg-[#0F5C4D] text-white text-sm font-medium transition-colors inline-flex items-center gap-2"
+                className="h-11 px-6 rounded-md bg-[#111318] hover:bg-[#0F5C4D] text-white text-sm font-medium transition-colors inline-flex items-center gap-2"
               >
-                <span>Explore My Work</span>
+                <span>Explore Work</span>
                 <span>↓</span>
               </button>
 
@@ -57,97 +58,89 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Bhumik-Shah-Resume.pdf"
-                className="h-12 px-7 rounded-md bg-white border border-[#111318]/20 hover:border-[#111318] text-[#111318] text-sm font-medium transition-colors inline-flex items-center gap-2"
+                className="h-11 px-6 rounded-md bg-white border border-[#111318]/20 hover:border-[#111318] text-[#111318] text-sm font-medium transition-colors inline-flex items-center gap-2"
               >
                 <span>Download Resume</span>
                 <span>↗</span>
               </a>
+            </div>
 
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs font-mono text-[#525866]">
               <a
-                href={personalInfo.videoPortfolioUrl}
+                href={personalInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-12 px-5 text-sm font-medium text-[#4B5262] hover:text-[#0F5C4D] transition-colors inline-flex items-center gap-1.5 link-underline"
+                className="hover:text-[#111318] link-underline"
               >
-                <span>Video Portfolio</span>
-                <span>↗</span>
+                GitHub ↗
+              </a>
+              <span className="text-[#111318]/20">/</span>
+              <a
+                href={personalInfo.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#111318] link-underline"
+              >
+                LinkedIn ↗
+              </a>
+              <span className="text-[#111318]/20">/</span>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="hover:text-[#111318] link-underline"
+              >
+                {personalInfo.email}
               </a>
             </div>
           </motion.div>
 
-          {/* Right Structured Dossier Card */}
+          {/* Right Compact Profile Dossier */}
           <motion.aside
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 bg-white border border-[#111318]/12 rounded-xl overflow-hidden"
           >
-            <div className="px-6 py-4 bg-[#111318] text-[#F7F5F0] flex items-center justify-between text-[0.7rem] font-mono tracking-[0.14em] uppercase">
-              <span>Profile Dossier</span>
-              <span className="text-[#8AD1C1]">CSBS · PDEU</span>
+            <div className="px-5 py-3.5 bg-[#111318] text-[#F7F5F0] flex items-center justify-between text-[0.66rem] font-mono tracking-[0.14em] uppercase">
+              <span>Profile</span>
+              <span className="text-[#8AD1C1]">B.Tech CSBS</span>
             </div>
 
             <div className="divide-y divide-[#111318]/10">
-              <div className="px-6 py-4">
-                <div className="text-[0.68rem] font-mono uppercase tracking-[0.14em] text-[#6B7280] mb-1">
-                  Education
+              <div className="px-5 py-3.5">
+                <div className="text-[0.64rem] font-mono uppercase tracking-[0.14em] text-[#6B7280] mb-0.5">
+                  University
                 </div>
                 <div className="text-sm font-semibold text-[#111318]">
-                  Pandit Deendayal Energy University
+                  {personalInfo.university}
                 </div>
                 <div className="text-xs text-[#4B5262] mt-0.5">
-                  B.Tech · Computer Science &amp; Business Systems
+                  {personalInfo.branch} · {personalInfo.academicDuration}
                 </div>
               </div>
 
-              <div className="px-6 py-4">
-                <div className="text-[0.68rem] font-mono uppercase tracking-[0.14em] text-[#6B7280] mb-1">
-                  Focus Areas
+              <div className="px-5 py-3.5">
+                <div className="text-[0.64rem] font-mono uppercase tracking-[0.14em] text-[#6B7280] mb-0.5">
+                  Interests
                 </div>
-                <div className="text-sm text-[#111318] leading-snug">
-                  Software Development, RPA Automation, FinTech &amp; Motion Design
+                <div className="text-xs sm:text-sm text-[#111318] leading-snug">
+                  Software Development · FinTech · Business Automation · Product Building
                 </div>
               </div>
 
               <div className="grid grid-cols-3 divide-x divide-[#111318]/10">
                 {professionalStats.map((stat) => (
-                  <div key={stat.label} className="px-4 py-4 text-center">
+                  <div key={stat.label} className="px-3 py-3.5 text-center">
                     <div className="font-serif-display text-2xl text-[#0F5C4D] leading-none">
                       {stat.pad && stat.value < 10
                         ? String(stat.value).padStart(stat.pad, "0")
                         : stat.value}
                       {stat.suffix}
                     </div>
-                    <div className="text-[0.64rem] font-mono text-[#525866] mt-1.5 leading-tight">
-                      {stat.label.replace(" ", "\n")}
+                    <div className="text-[0.6rem] font-mono text-[#525866] mt-1 leading-tight">
+                      {stat.label}
                     </div>
                   </div>
                 ))}
-              </div>
-
-              <div className="px-6 py-3.5 bg-[#FBFBF9] flex items-center justify-between text-xs font-mono">
-                <a
-                  href={personalInfo.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#111318] hover:text-[#0F5C4D] transition-colors"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={personalInfo.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#111318] hover:text-[#0F5C4D] transition-colors"
-                >
-                  LinkedIn ↗
-                </a>
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="text-[#111318] hover:text-[#0F5C4D] transition-colors"
-                >
-                  Email ↗
-                </a>
               </div>
             </div>
           </motion.aside>

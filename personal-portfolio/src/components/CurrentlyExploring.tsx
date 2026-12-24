@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { currentlyExploring } from "@/data/research";
+import { currentlyGroups, currentlyLastUpdated } from "@/data/research";
 import { personalInfo } from "@/data/personal";
 import Container from "@/components/ui/Container";
 
 interface RepoInfo {
   name: string;
+  displayName: string;
   description: string;
   language: string | null;
   url: string;
@@ -16,6 +17,7 @@ interface RepoInfo {
 const fallbackRepos: RepoInfo[] = [
   {
     name: "Nomi---Expense-Tracker",
+    displayName: "Nomi — Expense Tracker",
     description:
       "Minimalist group expense tracker and debt simplifier built with Next.js, TypeScript, and Supabase.",
     language: "TypeScript",
@@ -24,6 +26,7 @@ const fallbackRepos: RepoInfo[] = [
   },
   {
     name: "Hackathons",
+    displayName: "Hackathons Collection",
     description:
       "Projects built during hackathons, showcasing rapid problem-solving and web technologies.",
     language: "HTML",
@@ -32,21 +35,24 @@ const fallbackRepos: RepoInfo[] = [
   },
   {
     name: "Web-Developement-Projects",
+    displayName: "Web Development Projects",
     description:
-      "Collection of front-end web development projects with clean, responsive designs.",
+      "Front-end web development projects with clean, responsive designs.",
     language: "JavaScript",
     url: "https://github.com/Bhumik1906/Web-Developement-Projects",
     updated: "2026-09",
   },
   {
     name: "Python-Projects",
-    description: "Python projects, experiments, and practical solutions.",
+    displayName: "Python Projects",
+    description: "Python experiments, coursework scripts, and practical utilities.",
     language: "Python",
     url: "https://github.com/Bhumik1906/Python-Projects",
     updated: "2026-08",
   },
   {
     name: "OOP-in-CPP",
+    displayName: "OOP in C++",
     description:
       "C++ Object-Oriented Programming examples and practice programs.",
     language: "C++",
@@ -62,7 +68,7 @@ export default function CurrentlyExploringAndGitHub() {
 
   useEffect(() => {
     let active = true;
-    const cacheKey = "bhumik_gh_repos_v1";
+    const cacheKey = "bhumik_gh_repos_v2";
     try {
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {
@@ -96,6 +102,7 @@ export default function CurrentlyExploringAndGitHub() {
               const fb = fallbackRepos.find((f) => f.name === r.name);
               return {
                 name: r.name,
+                displayName: fb?.displayName || r.name,
                 description: r.description || fb?.description || "",
                 language: r.language || fb?.language || null,
                 url: r.html_url,
@@ -123,44 +130,54 @@ export default function CurrentlyExploringAndGitHub() {
 
   return (
     <section
-      id="exploring"
+      id="currently"
       className="section-padding border-b border-[#111318]/12"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Currently */}
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-3">
               <span className="text-[0.72rem] font-mono tracking-[0.14em] text-[#0F5C4D] font-medium uppercase">
-                08 / Interests
+                07 / Currently
               </span>
               <span className="h-[1px] w-8 bg-[#0F5C4D]/30" />
             </div>
-            <h2 className="font-serif-display text-4xl text-[#111318] leading-tight mb-4">
-              Currently Exploring
+            <h2 className="font-serif-display text-4xl text-[#111318] leading-tight">
+              What I&apos;m focused on
             </h2>
-            <p className="text-sm sm:text-base text-[#4B5262] leading-relaxed mb-7 max-w-md">
-              An evolving set of technical, financial, and business domains guiding my learning and future projects.
+            <p className="text-xs font-mono text-[#6B7280] mt-2 mb-7">
+              Last updated: {currentlyLastUpdated}
             </p>
-            <div className="flex flex-wrap gap-2">
-              {currentlyExploring.map((topic) => (
-                <span
-                  key={topic}
-                  className="text-xs font-mono px-3.5 py-2 rounded-md bg-white border border-[#111318]/12 text-[#111318]"
+
+            <div className="space-y-6">
+              {currentlyGroups.map((group) => (
+                <div
+                  key={group.label}
+                  className="pt-4 border-t border-[#111318]/10"
                 >
-                  {topic}
-                </span>
+                  <h3 className="text-[0.68rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    {group.label}
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-[#374151]">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
           </div>
 
+          {/* GitHub */}
           <div className="lg:col-span-7">
             <div className="flex items-end justify-between gap-4 mb-5">
               <div>
                 <span className="text-[0.68rem] font-mono uppercase tracking-[0.14em] text-[#0F5C4D] block mb-1">
-                  GitHub · Public Repositories
+                  GitHub · Selected Repositories
                 </span>
                 <h3 className="font-serif-display text-3xl text-[#111318] leading-none">
-                  Selected Code Repositories
+                  Code &amp; Experiments
                 </h3>
               </div>
               <a
@@ -184,7 +201,7 @@ export default function CurrentlyExploringAndGitHub() {
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-[#111318] group-hover:text-[#0F5C4D] transition-colors truncate">
-                      {repo.name}
+                      {repo.displayName}
                     </div>
                     {repo.description && (
                       <p className="text-xs text-[#4B5262] mt-0.5 line-clamp-1">
