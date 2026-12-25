@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
+import PageTurnStage from "@/components/home/PageTurnStage";
 import WorkShowcase from "@/components/WorkShowcase";
 import ExperienceSection from "@/components/ExperienceSection";
 import SkillsNotebook from "@/components/SkillsNotebook";
@@ -14,7 +15,7 @@ export default function Home() {
       <ScrollDirector />
       <Navigation />
       <main>
-        <Hero />
+        <PageTurnStage hero={<Hero />} />
         <WorkShowcase />
         <ExperienceSection />
         <SkillsNotebook />

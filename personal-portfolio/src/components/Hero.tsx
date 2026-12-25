@@ -15,17 +15,17 @@ export default function Hero() {
       id="hero"
       className="hero-play relative bg-[var(--bg)] text-[var(--ink)] min-h-[calc(100svh-24px)] flex flex-col justify-between pt-[72px] pb-6 md:pt-[78px] md:pb-8 gutter overflow-x-clip"
     >
-      <div className="max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        {/* Left — oversized editorial display masthead (~171px@1366, ~180px@1440, ~128px@1024, ~86px@390) */}
-        <div className="lg:col-span-7 xl:col-span-7 scroll-hero-text flex flex-col justify-center">
-          <div className="flex items-center gap-3 mb-5 hero-entrance-mask">
+      <div className="max-w-[1680px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Left — fluid editorial display masthead hitting every target viewport cleanly */}
+        <div className="lg:col-span-7 xl:col-span-7 scroll-hero-text flex flex-col justify-center min-w-0">
+          <div className="flex items-center gap-3 mb-4 sm:mb-5 hero-entrance-mask">
             <span className="hero-fade-in inline-flex items-center gap-2 font-mono-tech text-[0.72rem] sm:text-xs tracking-[0.08em] text-[var(--ink-secondary)]">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--violet)]" />
               {personalInfo.location} · {personalInfo.cohortLabel}
             </span>
           </div>
 
-          <h1 className="font-display font-medium text-[clamp(3.9rem,12.5vw,11.25rem)] max-[360px]:text-[3.5rem] leading-[0.84] tracking-[-0.052em] text-[var(--ink)] uppercase select-text">
+          <h1 className="hero-masthead-title font-display font-medium leading-[0.84] tracking-[-0.054em] text-[var(--ink)] uppercase select-text">
             <span className="hero-entrance-mask">
               <span className="block hero-line-1">{personalInfo.firstName}</span>
             </span>
@@ -75,7 +75,7 @@ export default function Hero() {
       </div>
 
       {/* Minimal bottom information row */}
-      <div className="max-w-[1440px] w-full mx-auto pt-4 mt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-xs font-mono-tech text-[var(--ink-secondary)]">
+      <div className="max-w-[1680px] w-full mx-auto pt-4 mt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-xs font-mono-tech text-[var(--ink-secondary)]">
         <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
           <a
             href="#work"

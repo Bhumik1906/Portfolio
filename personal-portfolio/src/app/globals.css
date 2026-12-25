@@ -150,8 +150,25 @@
 }
 
 .gutter {
-  padding-left: clamp(1.15rem, 5vw, 5.5rem);
-  padding-right: clamp(1.15rem, 5vw, 5.5rem);
+  padding-left: clamp(1rem, 4.6vw, 5.5rem);
+  padding-right: clamp(1rem, 4.6vw, 5.5rem);
+}
+
+/* Fluid masthead typography calibrated across 320px–1920px */
+.hero-masthead-title {
+  font-size: clamp(4.05rem, 20.8vw, 5.65rem); /* 320→66.6px, 375→78px, 390→81.1px, 430→89.4px */
+}
+
+@media (min-width: 640px) {
+  .hero-masthead-title {
+    font-size: clamp(5.8rem, 14.8vw, 8.2rem); /* 768→113.7px */
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-masthead-title {
+    font-size: clamp(7.6rem, 12.5vw, 13.75rem); /* 1024→128px, 1366→170.75px, 1440→180px, 1920→220px */
+  }
 }
 
 /* ─── Quiet Hand-drawn Underline Link ─── */
@@ -406,9 +423,11 @@
   transform: rotateX(calc(152deg * (1 - clamp(0, var(--contact-p, 1), 1))));
 }
 
-/* Interactive corner curl reveal */
-.corner-curl {
-  position: relative;
+/* Interactive corner curl reveal (in components layer so Tailwind `absolute` wins when needed) */
+@layer components {
+  .corner-curl {
+    position: relative;
+  }
 }
 
 .corner-curl-flap {

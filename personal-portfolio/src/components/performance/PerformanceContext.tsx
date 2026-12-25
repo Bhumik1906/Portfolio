@@ -122,6 +122,7 @@ export function PerformanceProvider({
     let rafId = 0;
     let measuring = false;
     let idleTimer: number | null = null;
+    let lastSwitchTs = 0;
 
     const tick = (ts: number) => {
       if (lastTs > 0) {
@@ -129,13 +130,17 @@ export function PerformanceProvider({
         if (dt > 0 && dt < 250) samples.push(dt);
       }
       lastTs = ts;
-      if (samples.length >= 24) {
+      if (samples.length >= 28) {
         const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
-        // >38ms average frame (~<26fps) across 24 active frames => gracefully step down
-        if (avg > 38) {
-          setDegradedTier("lite");
-        } else if (avg > 26) {
-          setDegradedTier((prev) => (prev === "lite" ? "lite" : "balanced"));
+        // 3000ms hysteresis cooldown prevents rapid quality thrashing
+        if (ts - lastSwitchTs > 3000) {
+          if (avg > 38) {
+            setDegradedTier("lite");
+            lastSwitchTs = ts;
+          } else if (avg > 26) {
+            setDegradedTier((prev) => (prev === "lite" ? "lite" : "balanced"));
+            lastSwitchTs = ts;
+          }
         }
         measuring = false;
         samples = [];
