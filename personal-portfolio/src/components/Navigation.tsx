@@ -13,7 +13,7 @@ export default function Navigation() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -61,29 +61,29 @@ export default function Navigation() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[100] transition-colors duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
           scrolled || mobileOpen
-            ? "bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#111318]/12"
-            : "bg-[#F7F5F0] border-b border-transparent"
+            ? "bg-[#07080A]/85 backdrop-blur-xl border-b border-[#F4F1EA]/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
+            : "bg-transparent border-b border-transparent"
         }`}
       >
-        <Container className="h-[68px] flex items-center justify-between gap-4">
+        <Container className="h-[72px] flex items-center justify-between gap-4">
           <a
             href="#hero"
             onClick={(e) => handleClick(e, "#hero")}
-            className="flex items-center gap-2.5 shrink-0"
+            className="flex items-center gap-3 shrink-0 group"
           >
-            <span className="w-7 h-7 rounded bg-[#111318] text-[#F7F5F0] font-serif-display text-lg flex items-center justify-center leading-none">
+            <span className="w-8 h-8 rounded bg-[#E2B86B] text-[#07080A] font-serif-display text-xl flex items-center justify-center leading-none transition-transform group-hover:scale-105">
               B
             </span>
-            <span className="text-sm font-semibold tracking-tight text-[#111318]">
+            <span className="text-sm font-semibold tracking-tight text-[#F4F1EA] group-hover:text-[#E2B86B] transition-colors">
               {personalInfo.fullName}
             </span>
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#F4F1EA]/[0.04] border border-[#F4F1EA]/10 backdrop-blur-md"
           >
             {navLinks.map((link) => {
               const isActive = activeId === link.href.replace("#", "");
@@ -93,20 +93,20 @@ export default function Navigation() {
                   href={link.href}
                   onClick={(e) => handleClick(e, link.href)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative py-1 text-[0.82rem] font-medium transition-colors ${
+                  className={`relative px-4 py-1.5 rounded-full text-[0.78rem] font-medium transition-colors ${
                     isActive
-                      ? "text-[#111318]"
-                      : "text-[#525866] hover:text-[#111318]"
+                      ? "text-[#07080A]"
+                      : "text-[#9BA3AF] hover:text-[#F4F1EA]"
                   }`}
                 >
-                  {link.label}
                   {isActive && (
                     <motion.span
-                      layoutId="editorial-nav-underline"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#0F5C4D]"
+                      layoutId="cinema-nav-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#E2B86B] -z-10"
                     />
                   )}
+                  {link.label}
                 </a>
               );
             })}
@@ -117,10 +117,10 @@ export default function Navigation() {
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open quick command menu"
-              className="hidden sm:inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-[#111318]/15 bg-white text-[0.7rem] font-mono text-[#525866] hover:text-[#111318] hover:border-[#111318]/35 transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 h-8 px-3 rounded-full border border-[#F4F1EA]/15 bg-[#F4F1EA]/[0.04] text-[0.7rem] font-mono text-[#9BA3AF] hover:text-[#F4F1EA] hover:border-[#E2B86B]/50 transition-colors"
             >
               <span>Search</span>
-              <span className="px-1 py-0.2 rounded bg-[#F3F1EC] text-[0.62rem]">
+              <span className="px-1.5 py-0.5 rounded bg-[#F4F1EA]/10 text-[0.6rem] text-[#E2B86B]">
                 Ctrl K
               </span>
             </button>
@@ -130,7 +130,7 @@ export default function Navigation() {
               target="_blank"
               rel="noopener noreferrer"
               download="Bhumik-Shah-Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-md bg-[#111318] hover:bg-[#0F5C4D] text-white text-xs font-medium transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-[#F4F1EA] hover:bg-[#E2B86B] text-[#07080A] text-xs font-semibold transition-colors"
             >
               <span>Resume</span>
               <span>↗</span>
@@ -141,16 +141,16 @@ export default function Navigation() {
               onClick={() => setMobileOpen((p) => !p)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-[#111318]/15 text-[#111318]"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#F4F1EA]/20 text-[#F4F1EA]"
             >
               <div className="flex flex-col gap-1.5 w-4">
                 <span
-                  className={`block h-[1.5px] bg-[#111318] transition-transform ${
+                  className={`block h-[1.5px] bg-[#F4F1EA] transition-transform ${
                     mobileOpen ? "translate-y-[3.75px] rotate-45" : ""
                   }`}
                 />
                 <span
-                  className={`block h-[1.5px] bg-[#111318] transition-transform ${
+                  className={`block h-[1.5px] bg-[#F4F1EA] transition-transform ${
                     mobileOpen ? "-translate-y-[3.75px] -rotate-45" : ""
                   }`}
                 />
@@ -163,11 +163,11 @@ export default function Navigation() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[68px] z-[99] lg:hidden bg-[#F7F5F0] border-b border-[#111318]/12 shadow-lg"
+            className="fixed inset-x-0 top-[72px] z-[99] lg:hidden bg-[#0E1015]/95 backdrop-blur-xl border-b border-[#F4F1EA]/12 shadow-2xl"
           >
             <Container className="py-5 flex flex-col">
               {navLinks.map((link) => {
@@ -177,8 +177,8 @@ export default function Navigation() {
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleClick(e, link.href)}
-                    className={`py-3 text-sm font-medium border-b border-[#111318]/8 ${
-                      isActive ? "text-[#0F5C4D]" : "text-[#111318]"
+                    className={`py-3 text-sm font-medium border-b border-[#F4F1EA]/8 ${
+                      isActive ? "text-[#E2B86B]" : "text-[#F4F1EA]"
                     }`}
                   >
                     {link.label}
@@ -192,7 +192,7 @@ export default function Navigation() {
                     setMobileOpen(false);
                     setPaletteOpen(true);
                   }}
-                  className="px-4 py-2 rounded-md border border-[#111318]/20 bg-white text-[#111318] text-xs font-mono"
+                  className="px-4 py-2 rounded-full border border-[#F4F1EA]/20 text-[#F4F1EA] text-xs font-mono"
                 >
                   Quick Jump
                 </button>
@@ -201,7 +201,7 @@ export default function Navigation() {
                   target="_blank"
                   rel="noopener noreferrer"
                   download="Bhumik-Shah-Resume.pdf"
-                  className="px-4 py-2 rounded-md bg-[#111318] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-full bg-[#E2B86B] text-[#07080A] text-xs font-semibold"
                 >
                   Resume ↗
                 </a>

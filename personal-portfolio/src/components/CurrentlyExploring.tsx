@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { currentlyGroups, currentlyLastUpdated } from "@/data/research";
 import { personalInfo } from "@/data/personal";
 import Container from "@/components/ui/Container";
+import { MotionReveal } from "@/components/effects/MotionReveal";
 
 interface RepoInfo {
   name: string;
@@ -68,7 +69,7 @@ export default function CurrentlyExploringAndGitHub() {
 
   useEffect(() => {
     let active = true;
-    const cacheKey = "bhumik_gh_repos_v2";
+    const cacheKey = "bhumik_gh_repos_v3";
     try {
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {
@@ -79,7 +80,7 @@ export default function CurrentlyExploringAndGitHub() {
         }
       }
     } catch {
-      // ignore storage errors
+      // ignore
     }
 
     fetch("https://api.github.com/users/Bhumik1906/repos?sort=updated&per_page=15")
@@ -131,19 +132,18 @@ export default function CurrentlyExploringAndGitHub() {
   return (
     <section
       id="currently"
-      className="section-padding border-b border-[#111318]/12"
+      className="section-padding border-b border-[#F4F1EA]/10"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Currently */}
-          <div className="lg:col-span-5">
+          <MotionReveal className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-[0.72rem] font-mono tracking-[0.14em] text-[#0F5C4D] font-medium uppercase">
+              <span className="text-[0.72rem] font-mono tracking-[0.18em] text-[#E2B86B] font-medium uppercase">
                 07 / Currently
               </span>
-              <span className="h-[1px] w-8 bg-[#0F5C4D]/30" />
+              <span className="h-[1px] w-10 bg-[#E2B86B]/40" />
             </div>
-            <h2 className="font-serif-display text-4xl text-[#111318] leading-tight">
+            <h2 className="font-serif-display text-4xl sm:text-5xl text-[#F4F1EA] leading-tight">
               What I&apos;m focused on
             </h2>
             <p className="text-xs font-mono text-[#6B7280] mt-2 mb-7">
@@ -154,12 +154,12 @@ export default function CurrentlyExploringAndGitHub() {
               {currentlyGroups.map((group) => (
                 <div
                   key={group.label}
-                  className="pt-4 border-t border-[#111318]/10"
+                  className="pt-4 border-t border-[#F4F1EA]/10"
                 >
-                  <h3 className="text-[0.68rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                  <h3 className="text-[0.68rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                     {group.label}
                   </h3>
-                  <ul className="space-y-1.5 text-sm text-[#374151]">
+                  <ul className="space-y-1.5 text-sm text-[#CBD5E1]">
                     {group.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -167,16 +167,15 @@ export default function CurrentlyExploringAndGitHub() {
                 </div>
               ))}
             </div>
-          </div>
+          </MotionReveal>
 
-          {/* GitHub */}
-          <div className="lg:col-span-7">
+          <MotionReveal delay={0.1} className="lg:col-span-7">
             <div className="flex items-end justify-between gap-4 mb-5">
               <div>
-                <span className="text-[0.68rem] font-mono uppercase tracking-[0.14em] text-[#0F5C4D] block mb-1">
+                <span className="text-[0.68rem] font-mono uppercase tracking-[0.14em] text-[#E2B86B] block mb-1">
                   GitHub · Selected Repositories
                 </span>
-                <h3 className="font-serif-display text-3xl text-[#111318] leading-none">
+                <h3 className="font-serif-display text-3xl text-[#F4F1EA] leading-none">
                   Code &amp; Experiments
                 </h3>
               </div>
@@ -184,45 +183,45 @@ export default function CurrentlyExploringAndGitHub() {
                 href={personalInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-[#0F5C4D] hover:underline underline-offset-4 shrink-0"
+                className="text-xs font-mono text-[#E2B86B] hover:underline underline-offset-4 shrink-0"
               >
                 @Bhumik1906 ↗
               </a>
             </div>
 
-            <div className="bg-white border border-[#111318]/12 rounded-xl divide-y divide-[#111318]/10 overflow-hidden">
+            <div className="bg-[#0E1015] border border-[#F4F1EA]/12 rounded-2xl divide-y divide-[#F4F1EA]/10 overflow-hidden">
               {repos.map((repo) => (
                 <a
                   key={repo.name}
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAF9F6] transition-colors group"
+                  className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#F4F1EA]/[0.03] transition-colors group"
                 >
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[#111318] group-hover:text-[#0F5C4D] transition-colors truncate">
+                    <div className="text-sm font-semibold text-[#F4F1EA] group-hover:text-[#E2B86B] transition-colors truncate">
                       {repo.displayName}
                     </div>
                     {repo.description && (
-                      <p className="text-xs text-[#4B5262] mt-0.5 line-clamp-1">
+                      <p className="text-xs text-[#9BA3AF] mt-0.5 line-clamp-1">
                         {repo.description}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-3 text-[0.68rem] font-mono text-[#6B7280] shrink-0">
+                  <div className="flex items-center gap-3 text-[0.68rem] font-mono text-[#9BA3AF] shrink-0">
                     {repo.language && (
-                      <span className="px-2 py-0.5 rounded bg-[#F3F1EC] text-[#111318]">
+                      <span className="px-2 py-0.5 rounded bg-[#07080A] border border-[#F4F1EA]/10 text-[#F4F1EA]">
                         {repo.language}
                       </span>
                     )}
                     {repo.updated && <span>{repo.updated}</span>}
-                    <span className="group-hover:text-[#0F5C4D]">↗</span>
+                    <span className="group-hover:text-[#E2B86B]">↗</span>
                   </div>
                 </a>
               ))}
             </div>
-          </div>
+          </MotionReveal>
         </div>
       </Container>
     </section>

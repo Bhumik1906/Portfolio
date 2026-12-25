@@ -5,6 +5,7 @@ import { getProjectBySlug, getPublishedProjects } from "@/data/projects";
 import { personalInfo } from "@/data/personal";
 import Container from "@/components/ui/Container";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
+import MouseTrail from "@/components/effects/MouseTrail";
 import NomiSplitDemo from "@/components/interactions/NomiSplitDemo";
 import TrashDashMiniDemo from "@/components/interactions/TrashDashMiniDemo";
 
@@ -47,52 +48,50 @@ export default async function ProjectCaseStudyPage({
   const cs = project.caseStudy;
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#111318]">
+    <div className="min-h-screen bg-[#07080A] text-[#F4F1EA]">
+      <MouseTrail />
       <ReadingProgressBar />
 
-      <header className="border-b border-[#111318]/12 bg-[#F7F5F0]/95 backdrop-blur-md sticky top-0 z-50">
+      <header className="border-b border-[#F4F1EA]/10 bg-[#07080A]/85 backdrop-blur-xl sticky top-0 z-50">
         <Container className="h-[68px] flex items-center justify-between gap-4">
           <Link
             href="/#work"
-            className="text-xs font-mono uppercase tracking-[0.12em] text-[#4B5262] hover:text-[#111318] transition-colors inline-flex items-center gap-2"
+            className="text-xs font-mono uppercase tracking-[0.14em] text-[#9BA3AF] hover:text-[#E2B86B] transition-colors inline-flex items-center gap-2"
           >
             <span>←</span>
             <span>Back to Portfolio</span>
           </Link>
 
-          <div className="flex items-center gap-3">
-            {project.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-9 px-4 rounded-md bg-[#111318] hover:bg-[#0F5C4D] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
-              >
-                <span>Live Site</span>
-                <span>↗</span>
-              </a>
-            )}
-          </div>
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-9 px-4 rounded-full bg-[#E2B86B] hover:bg-[#F4F1EA] text-[#07080A] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>Live Site</span>
+              <span>↗</span>
+            </a>
+          )}
         </Container>
       </header>
 
       <main className="py-14 md:py-20">
         <Container className="max-w-4xl">
-          {/* Header */}
-          <div className="mb-10 pb-10 border-b border-[#111318]/12">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] text-[#0F5C4D] mb-4">
+          <div className="mb-10 pb-10 border-b border-[#F4F1EA]/12">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] text-[#E2B86B] mb-4">
               <span>{project.statusLabel}</span>
-              <span className="text-[#111318]/25">·</span>
+              <span className="text-[#F4F1EA]/25">·</span>
               <span>{project.year}</span>
-              <span className="text-[#111318]/25">·</span>
-              <span className="text-[#525866]">{project.category}</span>
+              <span className="text-[#F4F1EA]/25">·</span>
+              <span className="text-[#9BA3AF]">{project.category}</span>
             </div>
 
-            <h1 className="font-serif-display text-[clamp(3rem,7vw,5rem)] leading-[0.98] text-[#111318]">
+            <h1 className="font-serif-display text-[clamp(3.2rem,7.5vw,5.4rem)] leading-[0.95] text-[#F4F1EA]">
               {project.title}
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-[#4B5262] leading-relaxed max-w-2xl">
+            <p className="mt-5 text-base sm:text-lg text-[#9BA3AF] leading-relaxed max-w-2xl">
               {cs.overview}
             </p>
 
@@ -100,7 +99,7 @@ export default async function ProjectCaseStudyPage({
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="text-xs font-mono px-3 py-1 rounded bg-white border border-[#111318]/12 text-[#111318]"
+                  className="text-xs font-mono px-3 py-1 rounded bg-[#0E1015] border border-[#F4F1EA]/12 text-[#F4F1EA]"
                 >
                   {tech}
                 </span>
@@ -108,9 +107,8 @@ export default async function ProjectCaseStudyPage({
             </div>
           </div>
 
-          {/* Screenshot if available */}
           {project.previewImage && (
-            <div className="mb-12 rounded-xl overflow-hidden border border-[#111318]/12 bg-white">
+            <div className="mb-12 rounded-2xl overflow-hidden border border-[#F4F1EA]/12 bg-[#0E1015]">
               <img
                 src={project.previewImage}
                 alt={`${project.title} screenshot`}
@@ -119,7 +117,6 @@ export default async function ProjectCaseStudyPage({
             </div>
           )}
 
-          {/* Interactive Demonstration */}
           {project.interactionType === "nomi-split" && (
             <div className="mb-12">
               <NomiSplitDemo />
@@ -131,26 +128,25 @@ export default async function ProjectCaseStudyPage({
             </div>
           )}
 
-          {/* Narrative Sections */}
           <div className="space-y-10">
             {(cs.problemStatement || cs.targetAudience) && (
-              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#111318]/10">
+              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#F4F1EA]/10">
                 {cs.problemStatement && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       The Problem
                     </h2>
-                    <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                       {cs.problemStatement}
                     </p>
                   </div>
                 )}
                 {cs.targetAudience && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       The Users
                     </h2>
-                    <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                       {cs.targetAudience}
                     </p>
                   </div>
@@ -159,23 +155,23 @@ export default async function ProjectCaseStudyPage({
             )}
 
             {(cs.contribution || cs.developmentApproach) && (
-              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#111318]/10">
+              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#F4F1EA]/10">
                 {cs.contribution && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       My Contribution
                     </h2>
-                    <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                       {cs.contribution}
                     </p>
                   </div>
                 )}
                 {cs.developmentApproach && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       Technology Decisions
                     </h2>
-                    <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                       {cs.developmentApproach}
                     </p>
                   </div>
@@ -184,16 +180,13 @@ export default async function ProjectCaseStudyPage({
             )}
 
             {cs.architecture && cs.architecture.length > 0 && (
-              <section className="pb-10 border-b border-[#111318]/10">
-                <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-3">
+              <section className="pb-10 border-b border-[#F4F1EA]/10">
+                <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-3">
                   Technical Architecture
                 </h2>
-                <div className="bg-white border border-[#111318]/12 rounded-xl divide-y divide-[#111318]/10">
+                <div className="bg-[#0E1015] border border-[#F4F1EA]/12 rounded-xl divide-y divide-[#F4F1EA]/10">
                   {cs.architecture.map((line, i) => (
-                    <div
-                      key={i}
-                      className="px-5 py-3.5 text-sm font-mono text-[#111318]"
-                    >
+                    <div key={i} className="px-5 py-3.5 text-sm font-mono text-[#F4F1EA]">
                       {line}
                     </div>
                   ))}
@@ -202,14 +195,14 @@ export default async function ProjectCaseStudyPage({
             )}
 
             {cs.keyFeatures && cs.keyFeatures.length > 0 && (
-              <section className="pb-10 border-b border-[#111318]/10">
-                <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-3">
+              <section className="pb-10 border-b border-[#F4F1EA]/10">
+                <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-3">
                   Key Features
                 </h2>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#374151]">
+                <ul className="space-y-2.5 text-sm sm:text-base text-[#CBD5E1]">
                   {cs.keyFeatures.map((feat, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="text-[#0F5C4D] mt-0.5">—</span>
+                      <span className="text-[#E2B86B] mt-0.5">—</span>
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -219,13 +212,13 @@ export default async function ProjectCaseStudyPage({
 
             {((cs.technicalChallenges && cs.technicalChallenges.length > 0) ||
               (cs.solutionsImplemented && cs.solutionsImplemented.length > 0)) && (
-              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#111318]/10">
+              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#F4F1EA]/10">
                 {cs.technicalChallenges && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       Engineering Challenges
                     </h2>
-                    <ul className="space-y-2 text-sm text-[#374151]">
+                    <ul className="space-y-2 text-sm text-[#CBD5E1]">
                       {cs.technicalChallenges.map((c, i) => (
                         <li key={i}>{c}</li>
                       ))}
@@ -234,10 +227,10 @@ export default async function ProjectCaseStudyPage({
                 )}
                 {cs.solutionsImplemented && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       Solutions Implemented
                     </h2>
-                    <ul className="space-y-2 text-sm text-[#374151]">
+                    <ul className="space-y-2 text-sm text-[#CBD5E1]">
                       {cs.solutionsImplemented.map((s, i) => (
                         <li key={i}>{s}</li>
                       ))}
@@ -249,13 +242,13 @@ export default async function ProjectCaseStudyPage({
 
             {((cs.keyLearnings && cs.keyLearnings.length > 0) ||
               (cs.futureImprovements && cs.futureImprovements.length > 0)) && (
-              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#111318]/10">
+              <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-[#F4F1EA]/10">
                 {cs.keyLearnings && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       Lessons Learned
                     </h2>
-                    <ul className="space-y-1.5 text-sm text-[#4B5262]">
+                    <ul className="space-y-1.5 text-sm text-[#9BA3AF]">
                       {cs.keyLearnings.map((l, i) => (
                         <li key={i}>· {l}</li>
                       ))}
@@ -264,10 +257,10 @@ export default async function ProjectCaseStudyPage({
                 )}
                 {cs.futureImprovements && (
                   <div>
-                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#0F5C4D] mb-2">
+                    <h2 className="text-[0.7rem] font-mono uppercase tracking-[0.16em] text-[#E2B86B] mb-2">
                       Future Development
                     </h2>
-                    <ul className="space-y-1.5 text-sm text-[#4B5262]">
+                    <ul className="space-y-1.5 text-sm text-[#9BA3AF]">
                       {cs.futureImprovements.map((f, i) => (
                         <li key={i}>· {f}</li>
                       ))}
@@ -277,14 +270,13 @@ export default async function ProjectCaseStudyPage({
               </section>
             )}
 
-            {/* Links */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {project.url && (
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-11 px-6 rounded-md bg-[#111318] hover:bg-[#0F5C4D] text-white text-xs font-medium inline-flex items-center gap-2 transition-colors"
+                  className="h-11 px-6 rounded-full bg-[#E2B86B] hover:bg-[#F4F1EA] text-[#07080A] text-xs font-semibold inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Live Application</span>
                   <span>↗</span>
@@ -295,7 +287,7 @@ export default async function ProjectCaseStudyPage({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-11 px-6 rounded-md bg-white border border-[#111318]/20 hover:border-[#111318] text-[#111318] text-xs font-medium inline-flex items-center gap-2 transition-colors"
+                  className="h-11 px-6 rounded-full border border-[#F4F1EA]/20 hover:border-[#E2B86B] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Source Code</span>
                   <span>↗</span>
@@ -303,7 +295,7 @@ export default async function ProjectCaseStudyPage({
               )}
               <Link
                 href="/#work"
-                className="h-11 px-5 text-xs font-mono text-[#525866] hover:text-[#0F5C4D] inline-flex items-center gap-1.5 ml-auto"
+                className="h-11 px-5 text-xs font-mono text-[#9BA3AF] hover:text-[#E2B86B] inline-flex items-center gap-1.5 ml-auto"
               >
                 <span>← All Projects</span>
               </Link>

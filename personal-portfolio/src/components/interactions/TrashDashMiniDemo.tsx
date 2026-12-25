@@ -11,12 +11,11 @@ interface WasteSample {
   note: string;
 }
 
-// Authentic categories and items verified from TrashDash source (main.js)
 const BINS: { id: BinId; label: string; color: string; key: string }[] = [
-  { id: "plastic", label: "Plastic", color: "#2563EB", key: "1" },
-  { id: "paper", label: "Paper", color: "#D97706", key: "2" },
-  { id: "organic", label: "Organic", color: "#16A34A", key: "3" },
-  { id: "ewaste", label: "E-Waste", color: "#7C3AED", key: "4" },
+  { id: "plastic", label: "Plastic", color: "#3B82F6", key: "1" },
+  { id: "paper", label: "Paper", color: "#F59E0B", key: "2" },
+  { id: "organic", label: "Organic", color: "#22C55E", key: "3" },
+  { id: "ewaste", label: "E-Waste", color: "#A855F7", key: "4" },
 ];
 
 const SAMPLES: WasteSample[] = [
@@ -51,46 +50,38 @@ export default function TrashDashMiniDemo() {
         return;
       }
       const match = BINS.find((b) => b.key === e.key);
-      if (match && !choice) {
-        setChoice(match.id);
-      }
+      if (match && !choice) setChoice(match.id);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [choice]);
 
   return (
-    <div className="bg-[#FAF9F6] border border-[#111318]/12 rounded-xl p-5 sm:p-6">
+    <div className="bg-[#07080A] border border-[#F4F1EA]/12 rounded-xl p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <span className="text-[0.65rem] font-mono uppercase tracking-[0.14em] text-[#1D4ED8] block mb-1">
+          <span className="text-[0.65rem] font-mono uppercase tracking-[0.14em] text-[#E2B86B] block mb-1">
             Verified TrashDash Data · Keys 1–4
           </span>
-          <h4 className="font-serif-display text-2xl text-[#111318] leading-tight">
+          <h4 className="font-serif-display text-2xl text-[#F4F1EA] leading-tight">
             Which bin does this belong in?
           </h4>
         </div>
-        <span className="text-[0.68rem] font-mono text-[#6B7280] shrink-0">
+        <span className="text-[0.68rem] font-mono text-[#9BA3AF] shrink-0">
           {index + 1} / {SAMPLES.length}
         </span>
       </div>
 
-      {/* Item */}
-      <div className="mb-4 px-4 py-3.5 rounded-lg bg-white border border-[#111318]/10 flex items-center gap-3.5">
+      <div className="mb-4 px-4 py-3.5 rounded-lg bg-[#0E1015] border border-[#F4F1EA]/10 flex items-center gap-3.5">
         <span className="text-3xl" aria-hidden="true">
           {sample.emoji}
         </span>
         <div>
-          <div className="text-sm font-semibold text-[#111318]">
-            {sample.name}
-          </div>
-          <div className="text-xs text-[#6B7280]">
-            Pick the matching bin below
-          </div>
+          <div className="text-sm font-semibold text-[#F4F1EA]">{sample.name}</div>
+          <div className="text-xs text-[#9BA3AF]">Pick the matching bin below</div>
         </div>
       </div>
 
-      {/* Bins */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
         {BINS.map((bin) => {
           const picked = choice === bin.id;
@@ -104,20 +95,20 @@ export default function TrashDashMiniDemo() {
               className="px-3 py-2.5 rounded-lg border text-xs font-mono font-medium transition-all flex items-center justify-center gap-1.5 disabled:cursor-default"
               style={{
                 backgroundColor: revealCorrect
-                  ? "#E8F2EF"
+                  ? "rgba(226, 184, 107, 0.16)"
                   : picked && !isCorrect
-                  ? "#FEF2F2"
-                  : "#FFFFFF",
+                  ? "rgba(239, 68, 68, 0.16)"
+                  : "#0E1015",
                 borderColor: revealCorrect
-                  ? "#0F5C4D"
+                  ? "#E2B86B"
                   : picked && !isCorrect
-                  ? "#DC2626"
-                  : "rgba(17,19,24,0.16)",
+                  ? "#EF4444"
+                  : "rgba(244,241,234,0.14)",
                 color: revealCorrect
-                  ? "#0F5C4D"
+                  ? "#E2B86B"
                   : picked && !isCorrect
-                  ? "#B91C1C"
-                  : "#111318",
+                  ? "#FCA5A5"
+                  : "#F4F1EA",
               }}
             >
               <span
@@ -131,9 +122,9 @@ export default function TrashDashMiniDemo() {
       </div>
 
       {choice && (
-        <div className="pt-3 border-t border-[#111318]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <p className="text-[#374151]">
-            <strong className={isCorrect ? "text-[#0F5C4D]" : "text-[#B91C1C]"}>
+        <div className="pt-3 border-t border-[#F4F1EA]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <p className="text-[#CBD5E1]">
+            <strong className={isCorrect ? "text-[#E2B86B]" : "text-red-400"}>
               {isCorrect ? "Correct — " : "Not quite — "}
             </strong>
             {sample.note}
@@ -141,7 +132,7 @@ export default function TrashDashMiniDemo() {
           <button
             type="button"
             onClick={handleNext}
-            className="font-mono text-[#0F5C4D] hover:underline underline-offset-4 shrink-0 self-start sm:self-center"
+            className="font-mono text-[#E2B86B] hover:underline underline-offset-4 shrink-0 self-start sm:self-center"
           >
             Next item →
           </button>

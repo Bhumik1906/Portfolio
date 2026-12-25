@@ -31,7 +31,7 @@ export default function ReadingProgressBar() {
       className="fixed top-0 left-0 right-0 h-[2px] z-[150] pointer-events-none bg-transparent"
     >
       <div
-        className="h-full bg-[#0F5C4D] origin-left transition-transform duration-75"
+        className="h-full bg-[#E2B86B] origin-left transition-transform duration-75 shadow-[0_0_12px_rgba(226,184,107,0.7)]"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

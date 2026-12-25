@@ -28,112 +28,17 @@ export default function CommandPalette({
 
   const actions: CommandAction[] = useMemo(
     () => [
-      {
-        id: "work",
-        label: "View Selected Projects",
-        group: "Navigation",
-        hint: "#work",
-        perform: () => {
-          const el = document.getElementById("work");
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-          else router.push("/#work");
-        },
-      },
-      {
-        id: "nomi",
-        label: "Open Nomi Case Study",
-        group: "Projects",
-        hint: "/projects/nomi",
-        perform: () => router.push("/projects/nomi"),
-      },
-      {
-        id: "trashdash",
-        label: "Open TrashDash Case Study",
-        group: "Projects",
-        hint: "/projects/trashdash",
-        perform: () => router.push("/projects/trashdash"),
-      },
-      {
-        id: "experience",
-        label: "View Experience",
-        group: "Navigation",
-        hint: "#experience",
-        perform: () => {
-          const el = document.getElementById("experience");
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-          else router.push("/#experience");
-        },
-      },
-      {
-        id: "skills",
-        label: "Explore Skills",
-        group: "Navigation",
-        hint: "#skills",
-        perform: () => {
-          const el = document.getElementById("skills");
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-          else router.push("/#skills");
-        },
-      },
-      {
-        id: "home",
-        label: "Return to Home",
-        group: "Navigation",
-        hint: "/",
-        perform: () => {
-          const el = document.getElementById("hero");
-          if (el) window.scrollTo({ top: 0, behavior: "smooth" });
-          else router.push("/");
-        },
-      },
-      {
-        id: "resume",
-        label: "Download Resume (PDF)",
-        group: "Actions",
-        hint: "PDF",
-        perform: () => {
-          window.open(personalInfo.resumeUrl, "_blank", "noopener,noreferrer");
-        },
-      },
-      {
-        id: "email",
-        label: "Copy Email Address",
-        group: "Actions",
-        hint: personalInfo.email,
-        perform: () => {
-          navigator.clipboard?.writeText(personalInfo.email);
-          setCopiedNotice(true);
-          setTimeout(() => setCopiedNotice(false), 1800);
-        },
-      },
-      {
-        id: "github",
-        label: "Visit GitHub",
-        group: "External",
-        hint: "@Bhumik1906",
-        perform: () =>
-          window.open(personalInfo.githubUrl, "_blank", "noopener,noreferrer"),
-      },
-      {
-        id: "linkedin",
-        label: "Open LinkedIn",
-        group: "External",
-        hint: "bhumik1906",
-        perform: () =>
-          window.open(personalInfo.linkedinUrl, "_blank", "noopener,noreferrer"),
-      },
-      {
-        id: "creative",
-        label: "Visit Creative Portfolio",
-        group: "External",
-        hint: "bhumik1906.vercel.app",
-        perform: () =>
-          window.open(
-            personalInfo.videoPortfolioUrl,
-            "_blank",
-            "noopener,noreferrer"
-          ),
-      },
+      { id: "work", label: "View Selected Projects", group: "Navigation", hint: "#work", perform: () => { const el = document.getElementById("work"); if (el) el.scrollIntoView({ behavior: "smooth" }); else router.push("/#work"); } },
+      { id: "nomi", label: "Open Nomi Case Study", group: "Projects", hint: "/projects/nomi", perform: () => router.push("/projects/nomi") },
+      { id: "trashdash", label: "Open TrashDash Case Study", group: "Projects", hint: "/projects/trashdash", perform: () => router.push("/projects/trashdash") },
+      { id: "experience", label: "View Experience", group: "Navigation", hint: "#experience", perform: () => { const el = document.getElementById("experience"); if (el) el.scrollIntoView({ behavior: "smooth" }); else router.push("/#experience"); } },
+      { id: "skills", label: "Explore Skills", group: "Navigation", hint: "#skills", perform: () => { const el = document.getElementById("skills"); if (el) el.scrollIntoView({ behavior: "smooth" }); else router.push("/#skills"); } },
+      { id: "home", label: "Return to Home", group: "Navigation", hint: "/", perform: () => { const el = document.getElementById("hero"); if (el) window.scrollTo({ top: 0, behavior: "smooth" }); else router.push("/"); } },
+      { id: "resume", label: "Download Resume (PDF)", group: "Actions", hint: "PDF", perform: () => window.open(personalInfo.resumeUrl, "_blank", "noopener,noreferrer") },
+      { id: "email", label: "Copy Email Address", group: "Actions", hint: personalInfo.email, perform: () => { navigator.clipboard?.writeText(personalInfo.email); setCopiedNotice(true); setTimeout(() => setCopiedNotice(false), 1800); } },
+      { id: "github", label: "Visit GitHub", group: "External", hint: "@Bhumik1906", perform: () => window.open(personalInfo.githubUrl, "_blank", "noopener,noreferrer") },
+      { id: "linkedin", label: "Open LinkedIn", group: "External", hint: "bhumik1906", perform: () => window.open(personalInfo.linkedinUrl, "_blank", "noopener,noreferrer") },
+      { id: "creative", label: "Visit Creative Portfolio", group: "External", hint: "bhumik1906.vercel.app", perform: () => window.open(personalInfo.videoPortfolioUrl, "_blank", "noopener,noreferrer") },
     ],
     [router]
   );
@@ -190,21 +95,21 @@ export default function CommandPalette({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-[250] bg-[#111318]/50 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+          className="fixed inset-0 z-[250] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4"
           role="dialog"
           aria-modal="true"
           aria-label="Quick command palette"
         >
           <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            initial={{ opacity: 0, y: -14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-xl bg-[#F7F5F0] border border-[#111318]/15 shadow-2xl overflow-hidden"
+            className="w-full max-w-lg rounded-2xl bg-[#0E1015] border border-[#F4F1EA]/15 shadow-2xl overflow-hidden"
           >
-            <div className="px-4 py-3 border-b border-[#111318]/12 flex items-center gap-3 bg-white">
-              <span className="text-xs font-mono text-[#6B7280]">⌘</span>
+            <div className="px-4 py-3.5 border-b border-[#F4F1EA]/10 flex items-center gap-3 bg-[#07080A]">
+              <span className="text-xs font-mono text-[#E2B86B]">⌘</span>
               <input
                 ref={inputRef}
                 type="text"
@@ -214,12 +119,12 @@ export default function CommandPalette({
                   setActiveIndex(0);
                 }}
                 placeholder="Jump to a project, section, or action..."
-                className="flex-1 bg-transparent text-sm text-[#111318] placeholder:text-[#9CA3AF] focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-[#F4F1EA] placeholder:text-[#6B7280] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="text-[0.65rem] font-mono px-1.5 py-0.5 rounded border border-[#111318]/15 text-[#6B7280]"
+                className="text-[0.65rem] font-mono px-2 py-0.5 rounded border border-[#F4F1EA]/15 text-[#9BA3AF]"
               >
                 ESC
               </button>
@@ -244,14 +149,14 @@ export default function CommandPalette({
                       }}
                       className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 text-sm transition-colors ${
                         active
-                          ? "bg-[#111318] text-white"
-                          : "text-[#111318] hover:bg-white"
+                          ? "bg-[#E2B86B] text-[#07080A] font-medium"
+                          : "text-[#F4F1EA] hover:bg-[#F4F1EA]/[0.05]"
                       }`}
                     >
                       <span>{item.label}</span>
                       <span
                         className={`text-[0.65rem] font-mono shrink-0 ${
-                          active ? "text-[#8AD1C1]" : "text-[#6B7280]"
+                          active ? "text-[#07080A]/80" : "text-[#9BA3AF]"
                         }`}
                       >
                         {item.id === "email" && copiedNotice

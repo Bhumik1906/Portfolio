@@ -7,13 +7,13 @@ export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="border-t border-[#111318]/12 py-10 bg-[#F7F5F0]">
+    <footer className="border-t border-[#F4F1EA]/10 py-10 bg-[#07080A]">
       <Container className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <span className="font-serif-display text-2xl text-[#111318] leading-none">
+          <span className="font-serif-display text-2xl text-[#F4F1EA] leading-none">
             {personalInfo.fullName}
           </span>
-          <p className="text-[0.7rem] text-[#4B5262] mt-1 font-mono uppercase tracking-[0.12em]">
+          <p className="text-[0.7rem] text-[#9BA3AF] mt-1 font-mono uppercase tracking-[0.14em]">
             Vadodara, Gujarat
           </p>
         </div>
@@ -25,7 +25,7 @@ export default function Footer() {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-[#4B5262] hover:text-[#0F5C4D] link-underline"
+              className="text-xs font-mono text-[#9BA3AF] hover:text-[#E2B86B] link-underline"
             >
               {social.label} ↗
             </a>
@@ -34,7 +34,7 @@ export default function Footer() {
             href={personalInfo.videoPortfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-mono text-[#0F5C4D] hover:underline underline-offset-4"
+            className="text-xs font-mono text-[#E2B86B] hover:underline underline-offset-4"
           >
             Creative Portfolio ↗
           </a>
@@ -48,7 +48,7 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="w-8 h-8 rounded-md border border-[#111318]/20 hover:bg-[#111318] hover:text-white flex items-center justify-center text-[#111318] transition-colors text-xs"
+            className="w-9 h-9 rounded-full border border-[#F4F1EA]/20 hover:bg-[#E2B86B] hover:border-[#E2B86B] hover:text-[#07080A] flex items-center justify-center text-[#F4F1EA] transition-colors text-xs"
           >
             ↑
           </button>

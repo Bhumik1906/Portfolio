@@ -17,10 +17,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F7F5F0",
+          backgroundColor: "#07080A",
           padding: "72px 84px",
-          color: "#111318",
-          borderTop: "10px solid #0F5C4D",
+          color: "#F4F1EA",
+          borderTop: "8px solid #E2B86B",
         }}
       >
         <div
@@ -29,9 +29,9 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             fontSize: 22,
-            letterSpacing: "0.14em",
+            letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#0F5C4D",
+            color: "#E2B86B",
           }}
         >
           <span>B.Tech CSBS · PDEU</span>
@@ -41,11 +41,11 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div
             style={{
-              fontSize: 96,
+              fontSize: 98,
               fontWeight: 700,
               letterSpacing: "-0.03em",
               lineHeight: 1,
-              color: "#111318",
+              color: "#F4F1EA",
             }}
           >
             Bhumik Shah
@@ -55,13 +55,13 @@ export default function OpenGraphImage() {
               display: "flex",
               gap: 18,
               fontSize: 32,
-              color: "#4B5262",
+              color: "#9BA3AF",
             }}
           >
             <span>Software Development</span>
-            <span style={{ color: "#0F5C4D" }}>·</span>
+            <span style={{ color: "#E2B86B" }}>·</span>
             <span>Automation</span>
-            <span style={{ color: "#0F5C4D" }}>·</span>
+            <span style={{ color: "#E2B86B" }}>·</span>
             <span>Financial Technology</span>
           </div>
         </div>
@@ -71,14 +71,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(17,19,24,0.16)",
+            borderTop: "1px solid rgba(244,241,234,0.16)",
             paddingTop: 28,
             fontSize: 24,
-            color: "#111318",
+            color: "#F4F1EA",
           }}
         >
           <span>bhumikshah.vercel.app</span>
-          <span style={{ color: "#0F5C4D" }}>github.com/Bhumik1906</span>
+          <span style={{ color: "#E2B86B" }}>github.com/Bhumik1906</span>
         </div>
       </div>
     ),

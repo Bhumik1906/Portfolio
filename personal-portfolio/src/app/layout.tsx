@@ -9,9 +9,9 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(personalInfo.portfolioUrl),
-  title: "Bhumik Shah — Software Development, Automation & Creative Work",
+  title: "Bhumik Shah — Software Development, Automation & FinTech",
   description:
-    "Explore Bhumik Shah's portfolio featuring software development, business automation, financial technology interests, video editing and motion graphics.",
+    "Bhumik Shah is a Computer Science and Business Systems undergraduate exploring software development, financial technology and automation. Discover his projects, experience and professional journey.",
   keywords: [
     "Bhumik Shah",
     "Computer Science and Business Systems",
@@ -29,16 +29,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: personalInfo.portfolioUrl,
-    title: "Bhumik Shah — Software Development, Automation & Creative Work",
+    title: "Bhumik Shah — Software Development, Automation & FinTech",
     description:
-      "Computer Science and Business Systems undergraduate exploring software development, financial technology and automation, with professional experience in video editing and motion design.",
+      "Computer Science and Business Systems undergraduate exploring software development, financial technology and automation.",
     siteName: personalInfo.fullName,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhumik Shah — Software Development, Automation & Creative Work",
+    title: "Bhumik Shah — Software Development, Automation & FinTech",
     description:
-      "Software development, business automation, financial technology interests, video editing and motion graphics.",
+      "Software development, business automation, and financial technology portfolio.",
   },
 };
 
@@ -72,8 +72,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
-      <body className="bg-[#F7F5F0] text-[#111318] min-h-screen antialiased">
+    <html lang="en" className="dark">
+      <body className="bg-[#07080A] text-[#F4F1EA] min-h-screen antialiased cinema-vignette cinema-grain">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

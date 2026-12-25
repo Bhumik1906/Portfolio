@@ -1,5 +1,6 @@
 "use client";
 
+import MouseTrail from "@/components/effects/MouseTrail";
 import Navigation from "@/components/Navigation";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
 import Hero from "@/components/Hero";
@@ -17,7 +18,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 export default function Home() {
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#F7F5F0] text-[#111318] selection:bg-[#0F5C4D] selection:text-white">
+      <div className="relative min-h-screen bg-[#07080A] text-[#F4F1EA] selection:bg-[#E2B86B] selection:text-[#07080A]">
+        <MouseTrail />
         <ReadingProgressBar />
         <Navigation />
 
