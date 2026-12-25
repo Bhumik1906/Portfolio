@@ -13,14 +13,14 @@ export interface SplitResult {
 }
 
 export function formatINRFromPaise(paise: number): string {
-  const rupees = (paise / 100).toFixed(2);
-  return `₹${rupees}`;
+  return `₹${(paise / 100).toFixed(2)}`;
 }
 
 /**
- * Splits a rupee amount across `participants` using integer minor units (paise)
- * so the sum of individual shares always equals the original total.
- * Remainder paise are distributed 1 paisa each to the first `remainderPaise` participants.
+ * Splits a rupee amount across `participants` using integer minor units (paise).
+ * Any indivisible remainder paise are distributed 1 paisa each to the first
+ * `remainderPaise` participants so the individual shares always sum exactly
+ * to `totalPaise`.
  */
 export function splitBillInPaise(
   amountRupees: number,
@@ -57,4 +57,31 @@ export function splitBillInPaise(
     remainderPaise,
     allocations,
   };
+}
+
+/**
+ * Parses a raw user-typed bill string strictly (rejects malformed strings,
+ * negatives, more than 2 decimal places, or values above ₹10,00,000).
+ */
+export function parseBillInput(raw: string):
+  | { ok: true; value: number }
+  | { ok: false; error: string } {
+  const cleaned = raw.trim().replace(/[₹,\s]/g, "");
+  if (cleaned === "") {
+    return { ok: false, error: "Enter a bill amount to calculate shares." };
+  }
+  if (cleaned.startsWith("-")) {
+    return { ok: false, error: "Bill amount cannot be negative." };
+  }
+  if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) {
+    return {
+      ok: false,
+      error: "Enter a valid amount with up to two decimal places (e.g. 100 or 10.01).",
+    };
+  }
+  const value = Number(cleaned);
+  if (!Number.isFinite(value) || value > 1000000) {
+    return { ok: false, error: "Enter an amount up to ₹10,00,000." };
+  }
+  return { ok: true, value };
 }

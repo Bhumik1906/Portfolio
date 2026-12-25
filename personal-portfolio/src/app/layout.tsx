@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { personalInfo } from "@/data/personal";
+import { ThemeProvider } from "@/components/effects/ThemeContext";
+import { PerformanceProvider } from "@/components/performance/PerformanceContext";
+import AdaptiveCursor from "@/components/effects/AdaptiveCursor";
+import PerformanceControl from "@/components/performance/PerformanceControl";
 
 export const viewport = {
   width: "device-width",
@@ -11,16 +15,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(personalInfo.portfolioUrl),
   title: "Bhumik Shah — Software Development, Automation & FinTech",
   description:
-    "Bhumik Shah is a Computer Science and Business Systems undergraduate exploring software development, financial technology and automation. Discover his projects, experience and professional journey.",
+    "Personal portfolio of Bhumik Shah, a Computer Science and Business Systems student at PDEU building finance tools, browser applications, and workflow automations.",
   keywords: [
     "Bhumik Shah",
+    "Bhumik Shah portfolio",
+    "Software Development",
     "Computer Science and Business Systems",
     "PDEU",
-    "Software Development",
-    "Robotic Process Automation",
-    "FinTech",
-    "Web Development",
-    "Vadodara",
+    "Financial Technology",
+    "Business Automation",
+    "Personal Projects",
   ],
   authors: [{ name: personalInfo.fullName, url: personalInfo.portfolioUrl }],
   alternates: {
@@ -31,14 +35,14 @@ export const metadata: Metadata = {
     url: personalInfo.portfolioUrl,
     title: "Bhumik Shah — Software Development, Automation & FinTech",
     description:
-      "Computer Science and Business Systems undergraduate exploring software development, financial technology and automation.",
+      "Building at the intersection of technology, finance and business. Projects, interactive experiments, case studies, and experience.",
     siteName: personalInfo.fullName,
   },
   twitter: {
     card: "summary_large_image",
     title: "Bhumik Shah — Software Development, Automation & FinTech",
     description:
-      "Software development, business automation, and financial technology portfolio.",
+      "Projects, interactive experiments, engineering case studies, and experience.",
   },
 };
 
@@ -63,22 +67,24 @@ export default function RootLayout({
       "@type": "CollegeOrUniversity",
       name: personalInfo.university,
     },
-    sameAs: [
-      personalInfo.githubUrl,
-      personalInfo.linkedinUrl,
-      personalInfo.instagramUrl,
-    ],
-    jobTitle: "Computer Science & Business Systems Undergraduate",
+    sameAs: [personalInfo.githubUrl, personalInfo.linkedinUrl],
+    jobTitle: "Computer Science & Business Systems Student",
   };
 
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#07080A] text-[#F4F1EA] min-h-screen antialiased cinema-vignette cinema-grain">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <body className="bg-[var(--bg)] text-[var(--ink)] min-h-screen antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        {children}
+        <ThemeProvider>
+          <PerformanceProvider>
+            <AdaptiveCursor />
+            {children}
+            <PerformanceControl />
+          </PerformanceProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

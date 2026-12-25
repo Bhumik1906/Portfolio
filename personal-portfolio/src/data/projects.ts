@@ -1,41 +1,39 @@
 export type ProjectStatus = "draft" | "in_development" | "published" | "archived";
-
-export interface CaseStudy {
-  overview: string;
-  problemStatement?: string;
-  targetAudience?: string;
-  contribution?: string;
-  developmentApproach?: string;
-  architecture?: string[];
-  keyFeatures?: string[];
-  technicalChallenges?: string[];
-  solutionsImplemented?: string[];
-  outcomes?: string[];
-  keyLearnings?: string[];
-  futureImprovements?: string[];
-}
+export type LiveLinkStatus = "public" | "protected" | "none";
 
 export interface SoftwareProject {
   id: string;
   slug: string;
   title: string;
+  spreadHeadline: string;
+  spreadSummary: string;
   category: string;
-  statusLabel: string;
   publishStatus: ProjectStatus;
   displayOrder: number;
-  startDate?: string;
-  completionDate?: string;
   year: string;
-  accent: string;
-  description: string;
-  interactionType?: "nomi-split" | "trashdash-bin";
-  url?: string;
-  githubUrl?: string;
-  previewImage?: string;
-  previewType: "nomi-ui" | "image";
+  stackLine: string;
   technologies: string[];
-  featured: boolean;
-  caseStudy?: CaseStudy;
+  interactionType?: "nomi-split" | "trashdash-bin";
+  /** Verified live URL and its signed-out accessibility status (single source of truth). */
+  liveUrl?: string;
+  liveStatus: LiveLinkStatus;
+  /** Verified public source URL (direct project folder when inside a monorepo). */
+  sourceUrl?: string;
+  sourceLabel?: string;
+  /** Case study content kept concise (~under 350 words). */
+  caseStudy?: {
+    problem: string;
+    contribution: string;
+    decision: {
+      title: string;
+      body: string;
+    };
+    tradeOff: {
+      title: string;
+      body: string;
+    };
+    note?: string;
+  };
 }
 
 export const softwareProjects: SoftwareProject[] = [
@@ -43,157 +41,88 @@ export const softwareProjects: SoftwareProject[] = [
     id: "w1",
     slug: "nomi",
     title: "Nomi",
-    category: "Personal Finance & Expense Management",
-    statusLabel: "Live Web App",
+    spreadHeadline: "Where does the last paisa go?",
+    spreadSummary:
+      "Three shares of ₹33.33 leave a ₹100 bill one paisa short. I calculate in whole paise and distribute the remainder so the shares add up.",
+    category: "Expense splitting",
     publishStatus: "published",
     displayOrder: 1,
     year: "2026",
-    accent: "#0F5C4D",
-    description:
-      "A minimalist expense tracker and group bill splitter designed to simplify shared expenses, balance reconciliation, and financial awareness through a calm, intuitive interface.",
+    stackLine: "Next.js · TypeScript · Supabase",
+    technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     interactionType: "nomi-split",
-    url: "https://nomi-finance.vercel.app/",
-    githubUrl: "https://github.com/Bhumik1906/Nomi---Expense-Tracker",
-    previewType: "nomi-ui",
-    technologies: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Supabase", "Framer Motion", "Vercel"],
-    featured: true,
+    // Verified signed out on 2026-12-25: https://nomi-finance.vercel.app/ returns Vercel Login.
+    // Keep public live links omitted until access is opened publicly.
+    liveUrl: "https://nomi-finance.vercel.app/",
+    liveStatus: "protected",
+    sourceUrl: "https://github.com/Bhumik1906/Nomi---Expense-Tracker",
+    sourceLabel: "Source on GitHub",
     caseStudy: {
-      overview:
-        "Nomi is a minimalist group expense tracker and debt simplifier built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, and Supabase.",
-      problemStatement:
-        "Splitting shared bills and tracking recurring expenses often feels cluttered or error-prone, especially when floating-point arithmetic introduces 1-paisa rounding drift across participants.",
-      targetAudience:
-        "Individuals, students, and small groups looking for a calm, distraction-free way to log expenses, split bills, and understand balances.",
+      problem:
+        "When friends split a bill equally, displaying rounded rupee shares often breaks the sum. For ₹100 split three ways, three shares of ₹33.33 total ₹99.99 — one paisa disappears.",
       contribution:
-        "Designed and built the web application interface, split calculation layer, responsive layouts, and Vercel deployment setup.",
-      developmentApproach:
-        "Structured with Next.js App Router and TypeScript for end-to-end type safety, Supabase for backend persistence, Tailwind CSS for styling, and Framer Motion for subtle state feedback.",
-      architecture: [
-        "Client UI: Next.js App Router + React 19 + Tailwind CSS",
-        "Calculation Layer: Integer minor units (paise/cents) in TypeScript",
-        "Persistence & Backend: Supabase",
-        "Deployment: Vercel",
-      ],
-      keyFeatures: [
-        "Flexible split modes: equal splits, exact amounts, percentages, or custom shares.",
-        "Penny-perfect financial math calculated in integer minor units (paise/cents).",
-        "Minimalist, calm-tech interface inspired by modern Japanese minimalism.",
-        "Responsive layout designed for both desktop and mobile viewports.",
-      ],
-      technicalChallenges: [
-        "Ensuring exact balance reconciliation across multi-way splits without floating-point rounding drift.",
-      ],
-      solutionsImplemented: [
-        "Represented all monetary values as integer minor units (paise/cents) and allocated remainder units deterministically.",
-      ],
-      keyLearnings: [
-        "Handling financial arithmetic reliably in JavaScript and TypeScript.",
-        "Balancing subtle motion feedback with readability in utility-first interfaces.",
-      ],
-      futureImprovements: [
-        "Public onboarding and expanded analytics views.",
-        "Disable Vercel deployment protection so portfolio visitors can access the live app directly without logging in.",
-      ],
+        "I designed the calm expense-splitting interface, wrote the TypeScript allocation logic in integer minor units, and wired up the Next.js and Supabase application structure.",
+      decision: {
+        title: "Separate storage from allocation",
+        body: "Even exact decimal arithmetic cannot divide 10,000 paise evenly by 3. Storing amounts as integer paise avoids binary floating-point drift (such as 0.1 + 0.2), while an explicit allocation step distributes the remaining paise — one paisa each to the first participants — so displayed shares always sum exactly to the bill.",
+      },
+      tradeOff: {
+        title: "First-participant remainder rule",
+        body: "Assigning the extra paisa deterministically to Person 1 (or the first k people) is simple, predictable, and easy to audit, though it slightly favors later participants across many identical splits. A future enhancement could rotate the remainder by user history or bill payer.",
+      },
+      note: "The interactive calculator on this page runs completely locally in your browser with no login, database, or transmitted data.",
     },
   },
   {
     id: "w2",
     slug: "trashdash",
     title: "TrashDash",
-    category: "Interactive Educational Web Application",
-    statusLabel: "Live Web App",
+    spreadHeadline: "Which bin gets a used battery?",
+    spreadSummary:
+      "I built a browser game where players sort 16 everyday items into four bins and get feedback after each choice.",
+    category: "Browser game",
     publishStatus: "published",
     displayOrder: 2,
     year: "2026",
-    accent: "#1D4ED8",
-    description:
-      "An interactive browser-based game teaching everyday waste segregation through arcade sorting gameplay, eco-facts, and quizzes — featuring 4 waste bins, 16 item types, and 20+ quiz questions.",
+    stackLine: "HTML · CSS · JavaScript",
+    technologies: ["HTML", "CSS", "JavaScript"],
     interactionType: "trashdash-bin",
-    url: "https://trashdash-red.vercel.app/",
-    githubUrl: "https://github.com/Bhumik1906/Hackathons",
-    previewImage: "/projects/trashdash-preview.png",
-    previewType: "image",
-    technologies: ["HTML5", "CSS3", "JavaScript", "Vercel"],
-    featured: true,
+    // Verified signed out on 2026-12-25: returns HTTP 200 ("TrashDash — Sort Smart. Save Earth.")
+    liveUrl: "https://trashdash-red.vercel.app/",
+    liveStatus: "public",
+    // Verified signed out on 2026-12-25: direct TrashDash subfolder inside Hackathons repo
+    sourceUrl: "https://github.com/Bhumik1906/Hackathons/tree/main/BOLT.AI%20Hackathon/TrashDash",
+    sourceLabel: "Project folder on GitHub",
     caseStudy: {
-      overview:
-        "TrashDash turns everyday waste segregation into an interactive arcade sorting game built with pure HTML, CSS, and JavaScript. Developed during the Bolt AI Hackathon using AI-assisted development tools (the running app itself does not rely on an AI model).",
-      problemStatement:
-        "Many people remain unsure whether everyday items belong in plastic, paper, organic, or e-waste bins. Passive text guides rarely build recall.",
-      targetAudience:
-        "Students and everyday web users learning proper waste segregation through quick, playable challenges.",
+      problem:
+        "Everyday waste sorting is full of quick decisions — battery, peel, greasy box, bottle — yet most recycling guidance is buried in static charts that people rarely revisit.",
       contribution:
-        "Built the interactive sorting mechanics, 4-category bin system, quiz flow, and responsive web interface during the hackathon.",
-      developmentApproach:
-        "Kept the runtime lightweight and dependency-free using semantic HTML, modular CSS, and vanilla JavaScript deployed on Vercel.",
-      architecture: [
-        "Markup & Styles: Semantic HTML5 + Responsive CSS3",
-        "Game Loop & State: Vanilla JavaScript",
-        "Data: 4 waste categories, 16 item types, 20+ quiz questions",
-        "Hosting: Vercel static deployment",
-      ],
-      keyFeatures: [
-        "4 waste bins: Plastic, Paper, Organic, and E-Waste.",
-        "16 everyday item types with drag-and-drop, tap-to-sort, and keyboard controls.",
-        "Combo scoring system paired with practical eco-facts.",
-        "20+ quiz questions reinforcing recycling awareness.",
-        "Responsive layout playable across desktop and mobile browsers.",
-      ],
-      keyLearnings: [
-        "Designing intuitive multi-input interactions (drag, tap, and keyboard) in vanilla JavaScript.",
-        "Scoping and shipping a playable educational application under hackathon time constraints.",
-      ],
-      futureImprovements: [
-        "Additional waste categories and regional disposal guidelines.",
-        "Expanded accessibility refinements for keyboard-only quiz navigation.",
-      ],
+        "I built the browser game during the Bolt AI Hackathon (using AI-assisted development tools; the running game itself uses no AI model), covering the four-bin sorting rules, feedback notes, and quiz flow.",
+      decision: {
+        title: "One sorting handler for touch, mouse, and keyboard",
+        body: "In TrashDash, every item is evaluated by the same bin-matching check regardless of input method: dragging onto a bin, tapping an item then a bin, or pressing the matching number key. That keeps feedback, scoring, and eco-facts consistent across phones and desktops without duplicating game rules.",
+      },
+      tradeOff: {
+        title: "Vanilla HTML, CSS, and JavaScript",
+        body: "Skipping a front-end framework kept the build fast and dependency-free for a short hackathon window. The trade-off is manual DOM state management, which would become harder to maintain if multi-level campaigns or shared leaderboards were added later.",
+      },
+      note: "TrashDash includes 4 waste categories, 16 item types, and 20+ quiz questions. No measured learning outcomes are claimed here.",
     },
   },
-  // Unpublished / Draft entries — hidden from all public routes, sitemap, and command palette
+  // Unpublished / Draft entries — excluded from public pages and sitemap.
   {
     id: "future-stockbridge",
     slug: "stockbridge",
     title: "StockBridge",
+    spreadHeadline: "",
+    spreadSummary: "",
     category: "Financial Technology",
-    statusLabel: "In Development",
     publishStatus: "draft",
     displayOrder: 10,
     year: "2026",
-    accent: "#0F5C4D",
-    description: "",
-    previewType: "nomi-ui",
+    stackLine: "",
     technologies: [],
-    featured: false,
-  },
-  {
-    id: "future-fintwin",
-    slug: "fintwin-loanlens",
-    title: "FinTwin / LoanLens",
-    category: "Financial Technology",
-    statusLabel: "Planned",
-    publishStatus: "draft",
-    displayOrder: 11,
-    year: "2026",
-    accent: "#0F5C4D",
-    description: "",
-    previewType: "nomi-ui",
-    technologies: [],
-    featured: false,
-  },
-  {
-    id: "future-cognisense",
-    slug: "cognisense",
-    title: "CogniSense",
-    category: "Research & Development",
-    statusLabel: "Planned",
-    publishStatus: "draft",
-    displayOrder: 12,
-    year: "2026",
-    accent: "#0F5C4D",
-    description: "",
-    previewType: "nomi-ui",
-    technologies: [],
-    featured: false,
+    liveStatus: "none",
   },
 ];
 
@@ -205,4 +134,8 @@ export function getPublishedProjects(): SoftwareProject[] {
 
 export function getProjectBySlug(slug: string): SoftwareProject | undefined {
   return getPublishedProjects().find((p) => p.slug === slug);
+}
+
+export function hasPublicLiveLink(project: SoftwareProject): boolean {
+  return project.liveStatus === "public" && Boolean(project.liveUrl);
 }

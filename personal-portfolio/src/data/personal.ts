@@ -9,52 +9,68 @@ export interface NavLink {
   href: string;
 }
 
-export interface StatItem {
-  value: number;
-  suffix: string;
-  pad?: number;
+export type DisciplineId = "engineering" | "finance" | "business" | "creativity";
+
+export interface DisciplineMode {
+  id: DisciplineId;
   label: string;
-  sublabel?: string;
+  tagline: string;
+  detail: string;
 }
+
+export const disciplines: DisciplineMode[] = [
+  {
+    id: "engineering",
+    label: "Engineering",
+    tagline: "Structured systems & clean code",
+    detail: "Web applications, browser games, and TypeScript logic built with attention to edge cases.",
+  },
+  {
+    id: "finance",
+    label: "Finance",
+    tagline: "Precision & clear arithmetic",
+    detail: "Expense splitting in integer minor units, financial literacy tools, and market curiosity.",
+  },
+  {
+    id: "business",
+    label: "Business",
+    tagline: "Workflows & practical outcomes",
+    detail: "RPA automation training with Automation Anywhere and business systems coursework at PDEU.",
+  },
+  {
+    id: "creativity",
+    label: "Creativity",
+    tagline: "Visual clarity & storytelling",
+    detail: "Experience delivering motion and design work for 50+ freelance clients on a separate studio site.",
+  },
+];
 
 export const personalInfo = {
   fullName: "Bhumik Shah",
-  displayName: "Bhumik Shah",
-  shortName: "BHUMIK",
-  identityLine: "TECHNOLOGY · BUSINESS · FINANCE",
-  heroHeadlineLine1: "I build software, explore financial technology",
-  heroHeadlineLine2: "and understand how businesses work.",
-  location: "Vadodara, Gujarat, India",
+  shortName: "BS",
+  location: "Vadodara, India",
+  locationFull: "Vadodara, Gujarat, India",
   university: "Pandit Deendayal Energy University",
   universityShort: "PDEU",
-  degree: "Bachelor of Technology",
-  branch: "Computer Science and Business Systems",
+  cohortLabel: "B.Tech CSBS ’28",
+  degree: "B.Tech in Computer Science and Business Systems",
   academicDuration: "2024–2028",
   email: "bhumik1906@gmail.com",
   portfolioUrl: "https://bhumikshah.vercel.app/",
   videoPortfolioUrl: "https://bhumik1906.vercel.app/",
   githubUrl: "https://github.com/Bhumik1906",
   linkedinUrl: "https://www.linkedin.com/in/bhumik1906/",
-  instagramUrl: "https://instagram.com/bhumik1906",
   resumeUrl: "/resume/Bhumik-Shah-Resume.pdf",
-  heroDescription:
-    "I'm a Computer Science and Business Systems undergraduate at PDEU, interested in building useful software and exploring how technology improves financial and business processes.",
+  heroHeadline: "Building at the intersection of technology, finance and business.",
+  heroSupporting:
+    "I’m a Computer Science and Business Systems student at PDEU. I build finance tools, browser applications, and workflow automations — grounded in practical problems and clear design.",
   aboutParagraphs: [
-    "I'm Bhumik, a Computer Science and Business Systems student from Gujarat.",
-    "I spend a considerable amount of time thinking about how things work — whether that's the logic behind a software application, the economics of a business, or the way financial decisions shape everyday life.",
-    "Alongside engineering, I've worked with over 50 freelance clients. That experience taught me how to communicate ideas clearly, understand requirements, and take responsibility for delivering something people actually need.",
-    "I enjoy building things that help me understand practical problems better, and I'm gradually exploring financial technology, automation, and entrepreneurship. Off-screen, you'll usually find me following cricket.",
+    "I’m Bhumik Shah, studying Computer Science and Business Systems at Pandit Deendayal Energy University in Gujarat. I enjoy understanding how systems work — from the arithmetic behind a shared bill to the steps inside a business workflow.",
+    "Outside the classroom, I’ve delivered editing and design projects for 50+ freelance clients. That experience taught me to communicate clearly, manage scope, and take responsibility for shipping reliable work. Off-screen, I follow cricket.",
   ],
-  contactHeading: "Let's talk.",
-  contactDescription:
-    "I'm interested in software development, financial technology, automation, and opportunities to build something useful.",
+  learningNote:
+    "Currently strengthening Data Structures & Algorithms, Python, and backend fundamentals.",
 };
-
-export const professionalStats: StatItem[] = [
-  { value: 50, suffix: "+", label: "Freelance Clients", sublabel: "Independent delivery" },
-  { value: 2, suffix: "", pad: 2, label: "Internships", sublabel: "RPA & Social Service" },
-  { value: 3, suffix: "+", pad: 2, label: "Hackathons", sublabel: "Participated" },
-];
 
 export const socialLinks: SocialLink[] = [
   { label: "GitHub", handle: "@Bhumik1906", url: personalInfo.githubUrl },
@@ -62,9 +78,9 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "#hero" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Playground", href: "/playground" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];

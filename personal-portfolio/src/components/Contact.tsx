@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { personalInfo, socialLinks } from "@/data/personal";
+import { personalInfo } from "@/data/personal";
+import BSLogo from "@/components/brand/BSLogo";
 import Container from "@/components/ui/Container";
-import TiltCard from "@/components/effects/TiltCard";
-import MagneticWrap from "@/components/effects/MagneticWrap";
-import { MotionReveal } from "@/components/effects/MotionReveal";
+import MagneticButton from "@/components/effects/MagneticButton";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -17,89 +17,97 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding">
-      <Container>
-        <MotionReveal>
-          <TiltCard
-            intensity={2.5}
-            className="rounded-3xl bg-gradient-to-br from-[#141720] via-[#0E1015] to-[#07080A] border border-[#E2B86B]/25 p-8 sm:p-12 md:p-16 shadow-[0_30px_90px_rgba(0,0,0,0.65)]"
-          >
-            <div className="max-w-2xl">
-              <span className="text-[0.72rem] font-mono tracking-[0.18em] text-[#E2B86B] uppercase block mb-4">
-                08 / Contact
-              </span>
+    <footer id="contact" className="pt-20 pb-14">
+      <Container className="max-w-[1280px]">
+        <div className="surface-card rounded-3xl p-8 sm:p-12 md:p-14 mb-12">
+          <div className="max-w-2xl">
+            <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent)] mb-4">
+              05 / Contact
+            </p>
+            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-bold tracking-[-0.035em] leading-[1.02] text-[var(--ink)]">
+              Let’s build something useful.
+            </h2>
+            <p className="mt-4 text-base text-[var(--ink-secondary)] leading-relaxed">
+              Open to conversations about software development, financial technology, automation, internships, and thoughtful collaborations.
+            </p>
 
-              <h2 className="font-serif-display text-[clamp(3rem,7vw,5.4rem)] leading-[0.95] text-[#F4F1EA] mb-5">
-                {personalInfo.contactHeading}
-              </h2>
-
-              <p className="text-base md:text-lg text-[#9BA3AF] leading-relaxed mb-9">
-                {personalInfo.contactDescription}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 mb-11">
-                <MagneticWrap>
-                  <a
-                    href={`mailto:${personalInfo.email}`}
-                    className="h-12 px-7 rounded-full bg-[#E2B86B] hover:bg-[#F4F1EA] text-[#07080A] font-semibold text-sm inline-flex items-center gap-2 transition-colors shadow-[0_0_28px_rgba(226,184,107,0.28)]"
-                  >
-                    <span>{personalInfo.email}</span>
-                    <span>↗</span>
-                  </a>
-                </MagneticWrap>
-
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  aria-live="polite"
-                  className="h-12 px-6 rounded-full border border-[#F4F1EA]/20 hover:border-[#E2B86B] text-[#F4F1EA] font-mono text-xs transition-colors"
-                >
-                  {copied ? "Copied ✓" : "Copy Email"}
-                </button>
-
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <MagneticButton>
                 <a
-                  href={personalInfo.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download="Bhumik-Shah-Resume.pdf"
-                  className="h-12 px-6 rounded-full border border-[#E2B86B]/35 hover:bg-[#E2B86B]/10 text-[#E2B86B] font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+                  href={`mailto:${personalInfo.email}`}
+                  data-cursor="EMAIL"
+                  className="h-12 px-7 rounded-full bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] font-semibold text-sm inline-flex items-center gap-2 transition-opacity"
                 >
-                  <span>Resume</span>
-                  <span>↓</span>
+                  <span>{personalInfo.email}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-              </div>
+              </MagneticButton>
 
-              <div className="pt-7 border-t border-[#F4F1EA]/12 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-6">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs sm:text-sm font-mono text-[#CBD5E1] hover:text-[#E2B86B] link-underline"
-                    >
-                      {social.label} ↗
-                    </a>
-                  ))}
-                </div>
+              <button
+                type="button"
+                onClick={handleCopy}
+                aria-live="polite"
+                data-cursor="COPY"
+                className="h-12 px-5 rounded-full border border-[var(--line-strong)] hover:border-[var(--accent)] text-xs font-mono-tech text-[var(--ink)] transition-colors"
+              >
+                {copied ? "Copied ✓" : "Copy Email"}
+              </button>
 
-                <div className="text-xs sm:text-sm text-[#9BA3AF]">
-                  Looking for my video editing work?{" "}
-                  <a
-                    href={personalInfo.videoPortfolioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#E2B86B] hover:text-[#F4F1EA] underline underline-offset-4"
-                  >
-                    Creative Portfolio ↗
-                  </a>
-                </div>
-              </div>
+              <a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Bhumik-Shah-Resume.pdf"
+                data-cursor="PDF"
+                className="h-12 px-5 rounded-full border border-[var(--line)] hover:border-[var(--accent)] text-xs font-mono-tech text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Résumé</span>
+                <span aria-hidden="true">↓</span>
+              </a>
             </div>
-          </TiltCard>
-        </MotionReveal>
+          </div>
+        </div>
+
+        {/* Minimal Footer Row */}
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs font-mono-tech text-[var(--ink-secondary)]">
+          <div className="flex items-center gap-3">
+            <BSLogo size={26} />
+            <span>
+              {personalInfo.fullName} · {personalInfo.location}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6">
+            <a href={personalInfo.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)] link-underline">
+              GitHub ↗
+            </a>
+            <a href={personalInfo.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)] link-underline">
+              LinkedIn ↗
+            </a>
+            <Link href="/playground" className="hover:text-[var(--ink)] link-underline">
+              Playground
+            </Link>
+            <Link href="/recruiter" className="hover:text-[var(--ink)] link-underline">
+              Recruiter Mode
+            </Link>
+            <a href={personalInfo.videoPortfolioUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">
+              Creative Portfolio ↗
+            </a>
+          </div>
+
+          <div className="flex items-center gap-5">
+            <span>© {new Date().getFullYear()} {personalInfo.fullName}</span>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label="Back to top"
+              className="w-8 h-8 rounded-full border border-[var(--line-strong)] hover:border-[var(--accent)] text-[var(--ink)] inline-flex items-center justify-center transition-colors"
+            >
+              ↑
+            </button>
+          </div>
+        </div>
       </Container>
-    </section>
+    </footer>
   );
 }

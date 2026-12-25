@@ -1,193 +1,180 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { personalInfo, professionalStats } from "@/data/personal";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useState } from "react";
+import { DisciplineId, disciplines, personalInfo } from "@/data/personal";
 import Container from "@/components/ui/Container";
-import Hero3DField from "@/components/effects/Hero3DField";
-import TiltCard from "@/components/effects/TiltCard";
-import MagneticWrap from "@/components/effects/MagneticWrap";
+import MagneticButton from "@/components/effects/MagneticButton";
+
+const SignatureSculpture = dynamic(
+  () => import("@/components/effects/SignatureSculpture"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full flex items-center justify-center">
+        <div className="w-48 h-48 rounded-full border border-[var(--line)] animate-pulse" />
+      </div>
+    ),
+  }
+);
 
 export default function Hero() {
-  const scrollTo = (id: string) => {
-    const el = document.querySelector(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  const [activeDiscipline, setActiveDiscipline] =
+    useState<DisciplineId>("engineering");
+
+  const current =
+    disciplines.find((d) => d.id === activeDiscipline) || disciplines[0];
+
+  const scrollToWork = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] flex items-center pt-[110px] pb-16 border-b border-[#F4F1EA]/10 overflow-hidden"
+      className="relative min-h-[88vh] flex items-center pt-[96px] pb-14 border-b border-[var(--line)] overflow-hidden"
     >
-      {/* Interactive 3D wireframe polyhedron + perspective horizon grid */}
-      <Hero3DField />
+      {/* Subtle architectural radial gradient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-[-10%] w-[620px] h-[620px] rounded-full blur-[120px] opacity-25"
+        style={{ background: "radial-gradient(circle, var(--accent), transparent 70%)" }}
+      />
 
-      <Container className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-8">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#E2B86B]/30 bg-[#E2B86B]/[0.08] mb-6"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E2B86B] animate-pulse" />
-              <span className="text-[0.68rem] font-mono uppercase tracking-[0.18em] text-[#E2B86B]">
-                {personalInfo.location} · {personalInfo.universityShort} ({personalInfo.academicDuration})
-              </span>
-            </motion.div>
+      <Container className="max-w-[1280px] relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left 7 columns — Immediate readable identity */}
+          <div className="lg:col-span-7">
+            <p className="font-mono-tech text-xs tracking-[0.14em] uppercase text-[var(--accent)] mb-5">
+              {personalInfo.location} · {personalInfo.cohortLabel}
+            </p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif-display text-[clamp(3.6rem,9.5vw,7.6rem)] leading-[0.9] tracking-[-0.03em] text-[#F4F1EA]"
-            >
+            <h1 className="font-display text-[clamp(3.2rem,7.8vw,6.2rem)] font-bold tracking-[-0.04em] leading-[0.94] text-[var(--ink)]">
               {personalInfo.fullName}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 font-serif-display italic text-[clamp(1.65rem,3.6vw,2.75rem)] leading-[1.1] text-[#E2B86B] max-w-2xl"
-            >
-              {personalInfo.heroHeadlineLine1} {personalInfo.heroHeadlineLine2}
-            </motion.p>
+            <p className="mt-5 font-display text-[clamp(1.35rem,2.6vw,2rem)] leading-[1.2] tracking-[-0.02em] text-[var(--ink)] max-w-[26ch]">
+              {personalInfo.heroHeadline}
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 text-[0.98rem] md:text-[1.08rem] text-[#9BA3AF] leading-relaxed max-w-[590px]"
-            >
-              {personalInfo.heroDescription}
-            </motion.p>
+            <p className="mt-5 text-[0.98rem] md:text-[1.06rem] text-[var(--ink-secondary)] leading-[1.68] max-w-[56ch]">
+              {personalInfo.heroSupporting}
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.46, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
-            >
-              <MagneticWrap>
-                <button
-                  type="button"
-                  onClick={() => scrollTo("#work")}
-                  className="h-12 px-7 rounded-full bg-[#E2B86B] hover:bg-[#F4F1EA] text-[#07080A] text-sm font-semibold transition-colors inline-flex items-center gap-2 shadow-[0_0_32px_rgba(226,184,107,0.28)]"
+            {/* Primary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <MagneticButton>
+                <a
+                  href="#work"
+                  onClick={scrollToWork}
+                  data-cursor="EXPLORE"
+                  className="h-12 px-7 rounded-full bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-sm font-semibold inline-flex items-center gap-2 transition-opacity"
                 >
-                  <span>Explore Work</span>
-                  <span>↓</span>
-                </button>
-              </MagneticWrap>
+                  <span>Explore Projects</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </MagneticButton>
 
-              <MagneticWrap>
+              <MagneticButton>
                 <a
                   href={personalInfo.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   download="Bhumik-Shah-Resume.pdf"
-                  className="h-12 px-7 rounded-full bg-[#F4F1EA]/[0.05] hover:bg-[#F4F1EA]/[0.1] border border-[#F4F1EA]/20 hover:border-[#E2B86B]/50 text-[#F4F1EA] text-sm font-medium transition-colors inline-flex items-center gap-2 backdrop-blur-md"
+                  data-cursor="PDF"
+                  className="h-12 px-6 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] text-sm font-medium inline-flex items-center gap-2 transition-colors"
                 >
-                  <span>Download Resume</span>
-                  <span>↗</span>
+                  <span>Download Résumé</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-              </MagneticWrap>
-            </motion.div>
+              </MagneticButton>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="mt-7 flex flex-wrap items-center gap-5 text-xs font-mono text-[#9BA3AF]"
-            >
+              <Link
+                href="/recruiter"
+                data-cursor="FAST"
+                className="min-h-[44px] px-2 text-xs font-mono-tech text-[var(--ink-secondary)] hover:text-[var(--accent)] inline-flex items-center gap-1 link-underline"
+              >
+                Recruiter View →
+              </Link>
+            </div>
+
+            {/* External quick row */}
+            <div className="mt-7 flex flex-wrap items-center gap-5 text-xs font-mono-tech text-[var(--ink-secondary)]">
               <a
                 href={personalInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#E2B86B] link-underline"
+                className="hover:text-[var(--ink)] link-underline"
               >
                 GitHub ↗
               </a>
-              <span className="text-[#F4F1EA]/20">/</span>
+              <span className="opacity-30">/</span>
               <a
                 href={personalInfo.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#E2B86B] link-underline"
+                className="hover:text-[var(--ink)] link-underline"
               >
                 LinkedIn ↗
               </a>
-              <span className="text-[#F4F1EA]/20">/</span>
+              <span className="opacity-30">/</span>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="hover:text-[#E2B86B] link-underline"
+                className="hover:text-[var(--ink)] link-underline"
               >
                 {personalInfo.email}
               </a>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Right 3D Tilt Profile Dossier */}
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4"
-          >
-            <TiltCard
-              intensity={6}
-              className="rounded-2xl bg-[#0E1015]/85 backdrop-blur-xl border border-[#F4F1EA]/12 overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.6)]"
-            >
-              <div className="px-5 py-3.5 bg-[#E2B86B]/[0.1] border-b border-[#E2B86B]/20 flex items-center justify-between text-[0.66rem] font-mono tracking-[0.16em] uppercase">
-                <span className="text-[#E2B86B]">Dossier</span>
-                <span className="text-[#F4F1EA]/80">B.Tech CSBS</span>
+          {/* Right 5 columns — Personal OS Signature 3D Sculpture + Discipline Switcher */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="w-full h-[300px] sm:h-[380px] relative">
+              <SignatureSculpture discipline={activeDiscipline} />
+            </div>
+
+            {/* Subtle Discipline Lens Control */}
+            <div className="w-full max-w-[400px] mt-2">
+              <div
+                role="tablist"
+                aria-label="Explore disciplines"
+                className="grid grid-cols-4 gap-1 p-1 rounded-full bg-[var(--surface)] border border-[var(--line)]"
+              >
+                {disciplines.map((d) => {
+                  const active = d.id === activeDiscipline;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveDiscipline(d.id)}
+                      className={`py-1.5 rounded-full text-[0.68rem] font-mono-tech transition-colors ${
+                        active
+                          ? "bg-[var(--accent)] text-[var(--accent-ink)] font-semibold"
+                          : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      {d.label}
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="divide-y divide-[#F4F1EA]/10">
-                <div className="px-5 py-4">
-                  <div className="text-[0.62rem] font-mono uppercase tracking-[0.16em] text-[#6B7280] mb-1">
-                    University
-                  </div>
-                  <div className="text-sm font-semibold text-[#F4F1EA]">
-                    {personalInfo.university}
-                  </div>
-                  <div className="text-xs text-[#9BA3AF] mt-0.5">
-                    {personalInfo.branch} · {personalInfo.academicDuration}
-                  </div>
-                </div>
-
-                <div className="px-5 py-4">
-                  <div className="text-[0.62rem] font-mono uppercase tracking-[0.16em] text-[#6B7280] mb-1">
-                    Focus Areas
-                  </div>
-                  <div className="text-xs sm:text-sm text-[#F4F1EA]/90 leading-snug">
-                    Software Development · FinTech · Business Automation · Product Building
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 divide-x divide-[#F4F1EA]/10">
-                  {professionalStats.map((stat) => (
-                    <div key={stat.label} className="px-3 py-4 text-center">
-                      <div className="font-serif-display text-3xl text-[#E2B86B] leading-none">
-                        {stat.pad && stat.value < 10
-                          ? String(stat.value).padStart(stat.pad, "0")
-                          : stat.value}
-                        {stat.suffix}
-                      </div>
-                      <div className="text-[0.58rem] font-mono text-[#9BA3AF] mt-1.5 leading-tight">
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-3 text-center">
+                <p className="text-xs font-medium text-[var(--ink)]">
+                  {current.tagline}
+                </p>
+                <p className="text-[0.74rem] text-[var(--ink-secondary)] mt-0.5 leading-relaxed">
+                  {current.detail}
+                </p>
               </div>
-            </TiltCard>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </Container>
-
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#07080A] to-transparent pointer-events-none" />
     </section>
   );
 }
