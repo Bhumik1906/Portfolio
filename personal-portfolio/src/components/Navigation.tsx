@@ -13,13 +13,27 @@ import {
   usePerformance,
 } from "@/components/performance/PerformanceContext";
 
+const QUALITY_OPTIONS: Array<{ value: QualityPreference; label: string }> = [
+  { value: "auto", label: "Auto" },
+  { value: "high", label: "High" },
+  { value: "balanced", label: "Bal." },
+  { value: "lite", label: "Lite" },
+];
+
 export default function Navigation() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const { preference, setPreference } = usePerformance();
+  const {
+    preference,
+    setPreference,
+    cursorEnabled,
+    setCursorEnabled,
+    sketchMode,
+    setSketchMode,
+  } = usePerformance();
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,9 +90,10 @@ export default function Navigation() {
         }`}
       >
         <div className="max-w-[1440px] mx-auto h-[64px] gutter flex items-center justify-between gap-4">
-          {/* Home mark — printer's flower silhouette */}
+          {/* Home mark — violet printer's flower silhouette */}
           <TransitionLink
             href="/"
+            data-cursor="Home"
             aria-label="Bhumik Shah — Home"
             className="inline-flex items-center gap-2.5 min-h-[44px] pr-2 group shrink-0"
           >
@@ -117,6 +132,7 @@ export default function Navigation() {
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Bhumik-Shah-Resume.pdf"
+                data-cursor="Open"
                 className="min-h-[44px] inline-flex items-center gap-1 text-[0.82rem] text-[var(--ink)] hover:text-[var(--violet-text)] quiet-link transition-colors"
               >
                 <span>Résumé</span>
@@ -124,7 +140,7 @@ export default function Navigation() {
               </a>
             </nav>
 
-            {/* Menu popover for secondary routes & settings */}
+            {/* Menu popover for secondary routes, adaptive quality & sketchbook tools */}
             <div ref={menuRef} className="relative">
               <button
                 type="button"
@@ -132,7 +148,7 @@ export default function Navigation() {
                 aria-expanded={menuOpen}
                 aria-controls="site-utility-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className={`min-h-[44px] px-2 inline-flex items-center gap-2 text-[0.8rem] font-mono-tech transition-colors ${
+                className={`min-h-[44px] px-2 inline-flex items-center gap-2 text-[0.8rem] font-mono-tech transition-colors cursor-pointer ${
                   scrolled
                     ? "text-[var(--ink)] hover:text-[var(--violet-text)]"
                     : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
@@ -146,7 +162,7 @@ export default function Navigation() {
                   id="site-utility-menu"
                   role="region"
                   aria-label="Site navigation and settings"
-                  className="absolute right-0 top-[52px] w-[264px] bg-[var(--surface)] border border-[var(--line-strong)] shadow-2xl p-4 space-y-4 z-[120]"
+                  className="absolute right-0 top-[52px] w-[276px] bg-[var(--surface)] border border-[var(--line-strong)] shadow-2xl p-4 space-y-4 z-[120]"
                 >
                   {/* Primary links on mobile */}
                   <div className="md:hidden pb-3 border-b border-[var(--line)] flex flex-col">
@@ -176,21 +192,28 @@ export default function Navigation() {
                     <Link
                       href="/#experience"
                       onClick={(e) => handleHashClick(e, "/#experience")}
-                      className="min-h-[40px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                      className="min-h-[38px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
                     >
                       Experience
+                    </Link>
+                    <Link
+                      href="/#skills"
+                      onClick={(e) => handleHashClick(e, "/#skills")}
+                      className="min-h-[38px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                    >
+                      Skills notebook
                     </Link>
                     <TransitionLink
                       href="/playground"
                       onClick={() => setMenuOpen(false)}
-                      className="min-h-[40px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                      className="min-h-[38px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
                     >
                       Playground
                     </TransitionLink>
                     <TransitionLink
                       href="/recruiter"
                       onClick={() => setMenuOpen(false)}
-                      className="min-h-[40px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                      className="min-h-[38px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
                     >
                       Recruiter view
                     </TransitionLink>
@@ -198,7 +221,7 @@ export default function Navigation() {
                       href={personalInfo.editingDeskUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[40px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                      className="min-h-[38px] flex items-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
                     >
                       Editing desk ↗
                     </a>
@@ -208,7 +231,7 @@ export default function Navigation() {
                         setMenuOpen(false);
                         setPaletteOpen(true);
                       }}
-                      className="min-h-[40px] flex items-center justify-between text-[var(--ink-secondary)] hover:text-[var(--ink)] text-left"
+                      className="min-h-[38px] flex items-center justify-between text-[var(--ink-secondary)] hover:text-[var(--ink)] text-left cursor-pointer"
                     >
                       <span>Search &amp; jump</span>
                       <span className="font-mono-tech text-[0.65rem] text-[var(--ink-muted)]">
@@ -217,42 +240,64 @@ export default function Navigation() {
                     </button>
                   </div>
 
-                  {/* Theme & Visual preference */}
-                  <div className="pt-3 border-t border-[var(--line)] space-y-3">
-                    <div className="flex items-center justify-between text-xs font-mono-tech">
+                  {/* Sketchbook tools & visual quality settings */}
+                  <div className="pt-3 border-t border-[var(--line)] space-y-3 text-xs font-mono-tech">
+                    <div className="flex items-center justify-between">
                       <span className="text-[var(--ink-muted)]">Theme</span>
                       <button
                         type="button"
                         onClick={toggleTheme}
-                        className="text-[var(--ink)] hover:text-[var(--violet-text)] underline underline-offset-4"
+                        className="px-2.5 py-1 border border-[var(--line-strong)] hover:border-[var(--violet)] text-[var(--ink)] cursor-pointer"
                       >
-                        {theme === "dark" ? "Switch to light" : "Switch to dark"}
+                        {theme === "dark" ? "Light" : "Dark"}
                       </button>
                     </div>
 
-                    <div>
-                      <span className="block text-[0.68rem] font-mono-tech text-[var(--ink-muted)] mb-1.5">
-                        Motion
+                    <div className="flex items-center justify-between">
+                      <span className="text-[var(--ink-muted)]">Ink trail</span>
+                      <button
+                        type="button"
+                        onClick={() => setCursorEnabled(!cursorEnabled)}
+                        className="px-2.5 py-1 border border-[var(--line-strong)] hover:border-[var(--violet)] text-[var(--ink)] cursor-pointer"
+                      >
+                        {cursorEnabled ? "On" : "Off"}
+                      </button>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <span className="text-[var(--ink-muted)] block">
+                        Quality
                       </span>
-                      <div className="grid grid-cols-3 gap-1">
-                        {(["auto", "full", "static"] as QualityPreference[]).map(
-                          (opt) => (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => setPreference(opt)}
-                              className={`py-1.5 text-[0.68rem] font-mono-tech capitalize border transition-colors ${
-                                preference === opt
-                                  ? "border-[var(--violet)] text-[var(--violet-text)] bg-[var(--violet-soft)]"
-                                  : "border-[var(--line)] text-[var(--ink-secondary)] hover:text-[var(--ink)]"
-                              }`}
-                            >
-                              {opt}
-                            </button>
-                          )
-                        )}
+                      <div className="grid grid-cols-4 gap-1">
+                        {QUALITY_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => setPreference(opt.value)}
+                            className={`py-1.5 border text-[0.66rem] transition-colors cursor-pointer ${
+                              preference === opt.value
+                                ? "border-[var(--violet)] bg-[var(--violet-soft)] text-[var(--violet-text)]"
+                                : "border-[var(--line)] text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
                       </div>
                     </div>
+
+                    {pathname === "/" && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          setSketchMode(!sketchMode);
+                        }}
+                        className="w-full py-2 border border-[var(--violet)]/60 bg-[var(--violet-soft)] text-[var(--violet-text)] hover:bg-[var(--violet)] hover:text-[#F6F5F0] transition-colors cursor-pointer"
+                      >
+                        {sketchMode ? "Exit sketch mode" : "Sketch with violet ink"}
+                      </button>
+                    )}
                   </div>
                 </div>
               )}

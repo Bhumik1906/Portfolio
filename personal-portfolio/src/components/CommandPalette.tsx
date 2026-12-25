@@ -23,13 +23,19 @@ export default function CommandPalette({
 }) {
   const { navigate } = useRouteTransition();
   const { theme, toggleTheme } = useTheme();
-  const { preference, setPreference } = usePerformance();
+  const {
+    preference,
+    setPreference,
+    cursorEnabled,
+    setCursorEnabled,
+    sketchMode,
+    setSketchMode,
+  } = usePerformance();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Derive project actions dynamically from the single source of truth (drafts excluded in prod)
   const actions: CommandAction[] = useMemo(() => {
     const projectActions: CommandAction[] = getVisibleProjectList().map((p) => ({
       id: `project-${p.slug}`,
@@ -39,12 +45,7 @@ export default function CommandPalette({
     }));
 
     return [
-      {
-        id: "home",
-        label: "Home",
-        hint: "/",
-        perform: () => navigate("/"),
-      },
+      { id: "home", label: "Home", hint: "/", perform: () => navigate("/") },
       {
         id: "work",
         label: "Selected work",
@@ -79,13 +80,45 @@ export default function CommandPalette({
         },
       },
       {
+        id: "skills",
+        label: "Skills notebook",
+        hint: "#skills",
+        perform: () => {
+          const el = document.getElementById("skills");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+          else navigate("/#skills");
+        },
+      },
+      {
         id: "about",
-        label: "About & full index",
+        label: "About & records",
         hint: "#about",
         perform: () => {
           const el = document.getElementById("about");
           if (el) el.scrollIntoView({ behavior: "smooth" });
           else navigate("/#about");
+        },
+      },
+      {
+        id: "sketch",
+        label: sketchMode ? "Exit sketch mode" : "Sketch with violet ink",
+        hint: "canvas",
+        perform: () => setSketchMode(!sketchMode),
+      },
+      {
+        id: "cursor",
+        label: `Ink trail: turn ${cursorEnabled ? "off" : "on"}`,
+        hint: cursorEnabled ? "on" : "off",
+        perform: () => setCursorEnabled(!cursorEnabled),
+      },
+      {
+        id: "quality",
+        label: `Quality: cycle (current ${preference})`,
+        hint: preference,
+        perform: () => {
+          const order = ["auto", "high", "balanced", "lite"] as const;
+          const next = order[(order.indexOf(preference) + 1) % order.length];
+          setPreference(next);
         },
       },
       {
@@ -100,12 +133,6 @@ export default function CommandPalette({
         label: `Switch to ${theme === "dark" ? "light" : "dark"} theme`,
         hint: theme,
         perform: () => toggleTheme(),
-      },
-      {
-        id: "motion",
-        label: `Motion: ${preference === "static" ? "switch to Auto" : "switch to Static"}`,
-        hint: preference,
-        perform: () => setPreference(preference === "static" ? "auto" : "static"),
       },
       {
         id: "email",
@@ -143,7 +170,17 @@ export default function CommandPalette({
           ),
       },
     ];
-  }, [navigate, theme, toggleTheme, preference, setPreference]);
+  }, [
+    navigate,
+    theme,
+    toggleTheme,
+    preference,
+    setPreference,
+    cursorEnabled,
+    setCursorEnabled,
+    sketchMode,
+    setSketchMode,
+  ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -216,13 +253,13 @@ export default function CommandPalette({
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Search projects, pages or settings…"
+            placeholder="Search projects, pages or sketchbook tools…"
             className="flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
           />
           <button
             type="button"
             onClick={handleClose}
-            className="text-[0.68rem] font-mono-tech text-[var(--ink-muted)] hover:text-[var(--ink)] px-1"
+            className="text-[0.68rem] font-mono-tech text-[var(--ink-muted)] hover:text-[var(--ink)] px-1 cursor-pointer"
           >
             Esc
           </button>
@@ -245,7 +282,7 @@ export default function CommandPalette({
                     item.perform();
                     if (item.id !== "email") handleClose();
                   }}
-                  className={`w-full text-left px-4 min-h-[42px] flex items-center justify-between gap-3 text-sm transition-colors ${
+                  className={`w-full text-left px-4 min-h-[42px] flex items-center justify-between gap-3 text-sm transition-colors cursor-pointer ${
                     active
                       ? "bg-[var(--violet)] text-[#F6F5F0]"
                       : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"

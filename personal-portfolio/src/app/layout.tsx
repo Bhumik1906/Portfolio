@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Caveat } from "next/font/google";
+import { DM_Sans, DM_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 import { personalInfo } from "@/data/personal";
 import { ThemeProvider } from "@/components/effects/ThemeContext";
 import { PerformanceProvider } from "@/components/performance/PerformanceContext";
 import { RouteTransitionProvider } from "@/components/transitions/RouteTransition";
+import InkCursor from "@/components/sketchbook/InkCursor";
 
-const spaceGrotesk = Space_Grotesk({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-grotesk",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const dmMono = DM_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--font-dm-mono",
   display: "swap",
 });
 
 const caveat = Caveat({
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["500", "600"],
   variable: "--font-hand",
   display: "swap",
 });
@@ -34,9 +35,9 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(personalInfo.portfolioUrl),
-  title: "Bhumik Shah — Software, Automation & Editing",
+  title: "Bhumik Shah — Interactive Digital Sketchbook",
   description:
-    "Work index of Bhumik Shah (PDEU ’28) — software projects, technical experiments, RPA automation, and video editing.",
+    "Interactive work index of Bhumik Shah (PDEU ’28) — software engineering, automation, interactive experiments, and video editing.",
   authors: [{ name: personalInfo.fullName, url: personalInfo.portfolioUrl }],
   alternates: {
     canonical: personalInfo.portfolioUrl,
@@ -44,14 +45,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: personalInfo.portfolioUrl,
-    title: "Bhumik Shah — Work Index",
+    title: "Bhumik Shah — Digital Sketchbook",
     description:
       "I build software, automate repetitive work and edit videos.",
     siteName: personalInfo.fullName,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhumik Shah — Work Index",
+    title: "Bhumik Shah — Digital Sketchbook",
     description:
       "I build software, automate repetitive work and edit videos.",
   },
@@ -87,7 +88,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
+      className={`${dmSans.variable} ${dmMono.variable} ${caveat.variable}`}
     >
       <body className="bg-[var(--bg)] text-[var(--ink)] min-h-screen antialiased">
         <script
@@ -96,7 +97,10 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <PerformanceProvider>
-            <RouteTransitionProvider>{children}</RouteTransitionProvider>
+            <RouteTransitionProvider>
+              {children}
+              <InkCursor />
+            </RouteTransitionProvider>
           </PerformanceProvider>
         </ThemeProvider>
       </body>

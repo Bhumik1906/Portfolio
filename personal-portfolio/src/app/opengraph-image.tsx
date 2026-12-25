@@ -15,58 +15,118 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "space-between",
           backgroundColor: "#080808",
-          padding: "72px 84px",
+          padding: "64px 76px",
           color: "#F6F5F0",
           borderTop: "10px solid #6F63E9",
+          gap: "48px",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
             justifyContent: "space-between",
-            fontSize: 22,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "#A49AFF",
+            height: "100%",
+            flex: 1,
           }}
         >
-          <span>Bhumik’s Work Index · Ed. 01</span>
-          <span>Vadodara, India · PDEU ’28</span>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
-              fontSize: 102,
-              fontWeight: 400,
-              letterSpacing: "-0.045em",
-              lineHeight: 0.94,
+              fontSize: 19,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "#A49AFF",
             }}
           >
-            BHUMIK SHAH
+            Vadodara, India · PDEU ’28
           </div>
-          <div style={{ fontSize: 32, color: "#B8B7B0" }}>
-            I build software, automate repetitive work and edit videos.
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                fontSize: 112,
+                fontWeight: 600,
+                letterSpacing: "-0.055em",
+                lineHeight: 0.86,
+              }}
+            >
+              <span>BHUMIK</span>
+              <span>SHAH</span>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                fontSize: 27,
+                color: "#BEBDB6",
+                marginTop: 12,
+              }}
+            >
+              <span>I build software, automate repetitive work&nbsp;</span>
+              <span style={{ color: "#A49AFF" }}>and edit videos.</span>
+            </div>
+          </div>
+
+          <div style={{ fontSize: 20, color: "#9A9991" }}>
+            bhumikshah.vercel.app · github.com/Bhumik1906
           </div>
         </div>
 
+        {/* Minimal ivory Work Index preview card */}
         <div
           style={{
+            width: 310,
+            backgroundColor: "#F1EFE6",
+            color: "#141417",
+            padding: "28px 26px",
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "1px solid rgba(246,245,240,0.16)",
-            paddingTop: 26,
-            fontSize: 24,
-            color: "#F6F5F0",
+            flexDirection: "column",
+            gap: 20,
+            borderTop: "8px solid #6F63E9",
+            transform: "rotate(-2deg)",
           }}
         >
-          <span>bhumikshah.vercel.app</span>
-          <span style={{ color: "#A49AFF" }}>github.com/Bhumik1906</span>
+          <div
+            style={{
+              fontSize: 13,
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              color: "#4337BA",
+            }}
+          >
+            Digital Sketchbook · Ed. 01
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 32,
+              fontWeight: 700,
+              lineHeight: 1.05,
+            }}
+          >
+            <span>Bhumik’s</span>
+            <span>Work Index</span>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
+              borderTop: "1px dashed rgba(20,20,23,0.28)",
+              paddingTop: 16,
+              fontSize: 19,
+            }}
+          >
+            <span>01 — Projects</span>
+            <span>02 — Playground</span>
+            <span>03 — Editing desk</span>
+          </div>
         </div>
       </div>
     ),
