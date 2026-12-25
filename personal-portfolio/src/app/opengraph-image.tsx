@@ -99,7 +99,7 @@ export default function OpenGraphImage() {
               color: "#4337BA",
             }}
           >
-            Digital Sketchbook · Ed. 01
+            Personal Portfolio · Ed. 01
           </div>
           <div
             style={{

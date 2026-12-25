@@ -35,7 +35,7 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(personalInfo.portfolioUrl),
-  title: "Bhumik Shah — Interactive Digital Sketchbook",
+  title: "Bhumik - Personal Portfolio",
   description:
     "Interactive work index of Bhumik Shah (PDEU ’28) — software engineering, automation, interactive experiments, and video editing.",
   authors: [{ name: personalInfo.fullName, url: personalInfo.portfolioUrl }],
@@ -45,14 +45,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: personalInfo.portfolioUrl,
-    title: "Bhumik Shah — Digital Sketchbook",
+    title: "Bhumik - Personal Portfolio",
     description:
       "I build software, automate repetitive work and edit videos.",
-    siteName: personalInfo.fullName,
+    siteName: "Bhumik - Personal Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhumik Shah — Digital Sketchbook",
+    title: "Bhumik - Personal Portfolio",
     description:
       "I build software, automate repetitive work and edit videos.",
   },
