@@ -488,6 +488,43 @@
   animation: routeWipeBack 0.56s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
+/* 3D Opening Splash Loader Cube */
+.splash-cube-spin {
+  transform-style: preserve-3d;
+  animation: splashCubeRotate 1.45s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.splash-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: visible;
+}
+
+@keyframes splashCubeRotate {
+  0% {
+    transform: rotateX(-24deg) rotateY(-28deg) scale(0.72);
+  }
+  48% {
+    transform: rotateX(-16deg) rotateY(155deg) scale(1.04);
+  }
+  100% {
+    transform: rotateX(-20deg) rotateY(332deg) scale(0.96);
+  }
+}
+
+.splash-exit {
+  animation: splashLiftOut 0.6s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes splashLiftOut {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -106%, 0);
+  }
+}
+
 /* Subtle flower bloom on click */
 @keyframes flowerClickSpin {
   0% {

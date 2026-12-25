@@ -7,33 +7,14 @@ import { personalInfo, navLinks } from "@/data/personal";
 import PrintersFlower from "@/components/brand/PrintersFlower";
 import TransitionLink from "@/components/transitions/TransitionLink";
 import CommandPalette from "@/components/CommandPalette";
-import { useTheme } from "@/components/effects/ThemeContext";
-import {
-  QualityPreference,
-  usePerformance,
-} from "@/components/performance/PerformanceContext";
-
-const QUALITY_OPTIONS: Array<{ value: QualityPreference; label: string }> = [
-  { value: "auto", label: "Auto" },
-  { value: "high", label: "High" },
-  { value: "balanced", label: "Bal." },
-  { value: "lite", label: "Lite" },
-];
+import { usePerformance } from "@/components/performance/PerformanceContext";
 
 export default function Navigation() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const {
-    preference,
-    setPreference,
-    cursorEnabled,
-    setCursorEnabled,
-    sketchMode,
-    setSketchMode,
-  } = usePerformance();
+  const { sketchMode, setSketchMode } = usePerformance();
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -240,53 +221,9 @@ export default function Navigation() {
                     </button>
                   </div>
 
-                  {/* Sketchbook tools & visual quality settings */}
-                  <div className="pt-3 border-t border-[var(--line)] space-y-3 text-xs font-mono-tech">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[var(--ink-muted)]">Theme</span>
-                      <button
-                        type="button"
-                        onClick={toggleTheme}
-                        className="px-2.5 py-1 border border-[var(--line-strong)] hover:border-[var(--violet)] text-[var(--ink)] cursor-pointer"
-                      >
-                        {theme === "dark" ? "Light" : "Dark"}
-                      </button>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <span className="text-[var(--ink-muted)]">Ink trail</span>
-                      <button
-                        type="button"
-                        onClick={() => setCursorEnabled(!cursorEnabled)}
-                        className="px-2.5 py-1 border border-[var(--line-strong)] hover:border-[var(--violet)] text-[var(--ink)] cursor-pointer"
-                      >
-                        {cursorEnabled ? "On" : "Off"}
-                      </button>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <span className="text-[var(--ink-muted)] block">
-                        Quality
-                      </span>
-                      <div className="grid grid-cols-4 gap-1">
-                        {QUALITY_OPTIONS.map((opt) => (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            onClick={() => setPreference(opt.value)}
-                            className={`py-1.5 border text-[0.66rem] transition-colors cursor-pointer ${
-                              preference === opt.value
-                                ? "border-[var(--violet)] bg-[var(--violet-soft)] text-[var(--violet-text)]"
-                                : "border-[var(--line)] text-[var(--ink-secondary)] hover:text-[var(--ink)]"
-                            }`}
-                          >
-                            {opt.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {pathname === "/" && (
+                  {/* Sketch mode trigger */}
+                  {pathname === "/" && (
+                    <div className="pt-3 border-t border-[var(--line)] text-xs font-mono-tech">
                       <button
                         type="button"
                         onClick={() => {
@@ -297,8 +234,8 @@ export default function Navigation() {
                       >
                         {sketchMode ? "Exit sketch mode" : "Sketch with violet ink"}
                       </button>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

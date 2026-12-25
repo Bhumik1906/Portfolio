@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/effects/ThemeContext";
 import { PerformanceProvider } from "@/components/performance/PerformanceContext";
 import { RouteTransitionProvider } from "@/components/transitions/RouteTransition";
 import InkCursor from "@/components/sketchbook/InkCursor";
+import SplashLoader3D from "@/components/splash/SplashLoader3D";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -98,6 +99,7 @@ export default function RootLayout({
         <ThemeProvider>
           <PerformanceProvider>
             <RouteTransitionProvider>
+              <SplashLoader3D />
               {children}
               <InkCursor />
             </RouteTransitionProvider>
