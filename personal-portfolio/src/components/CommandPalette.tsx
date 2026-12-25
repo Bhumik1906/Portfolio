@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { personalInfo } from "@/data/personal";
-import { hasPublicLiveLink, softwareProjects } from "@/data/projects";
+import { getVisibleProjectList } from "@/data/projects";
 import { useTheme } from "@/components/effects/ThemeContext";
+import { usePerformance } from "@/components/performance/PerformanceContext";
+import { useRouteTransition } from "@/components/transitions/RouteTransition";
 
 interface CommandAction {
   id: string;
   label: string;
-  group: string;
   hint?: string;
   perform: () => void;
 }
@@ -21,44 +21,95 @@ export default function CommandPalette({
   open: boolean;
   onClose: () => void;
 }) {
-  const router = useRouter();
+  const { navigate } = useRouteTransition();
   const { theme, toggleTheme } = useTheme();
+  const { preference, setPreference } = usePerformance();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Derive project actions dynamically from the single source of truth (drafts excluded in prod)
   const actions: CommandAction[] = useMemo(() => {
-    const trashdash = softwareProjects.find((p) => p.slug === "trashdash");
-    const items: CommandAction[] = [
-      { id: "work", label: "Explore selected projects", group: "Navigate", hint: "#work", perform: () => router.push("/#work") },
-      { id: "playground", label: "Open Engineering Playground", group: "Navigate", hint: "/playground", perform: () => router.push("/playground") },
-      { id: "recruiter", label: "Open Recruiter Mode", group: "Navigate", hint: "/recruiter", perform: () => router.push("/recruiter") },
-      { id: "nomi-cs", label: "Read Nomi case study", group: "Projects", hint: "/projects/nomi", perform: () => router.push("/projects/nomi") },
-      { id: "trashdash-cs", label: "Read TrashDash case study", group: "Projects", hint: "/projects/trashdash", perform: () => router.push("/projects/trashdash") },
-    ];
+    const projectActions: CommandAction[] = getVisibleProjectList().map((p) => ({
+      id: `project-${p.slug}`,
+      label: `${p.title} — ${p.domain}`,
+      hint: `/projects/${p.slug}`,
+      perform: () => navigate(`/projects/${p.slug}`),
+    }));
 
-    if (trashdash && hasPublicLiveLink(trashdash) && trashdash.liveUrl) {
-      const url = trashdash.liveUrl;
-      items.push({
-        id: "trashdash-play",
-        label: "Play TrashDash",
-        group: "Projects",
+    return [
+      {
+        id: "home",
+        label: "Home",
+        hint: "/",
+        perform: () => navigate("/"),
+      },
+      {
+        id: "work",
+        label: "Selected work",
+        hint: "#work",
+        perform: () => {
+          const el = document.getElementById("work");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+          else navigate("/#work");
+        },
+      },
+      ...projectActions,
+      {
+        id: "playground",
+        label: "Playground",
+        hint: "/playground",
+        perform: () => navigate("/playground"),
+      },
+      {
+        id: "recruiter",
+        label: "Recruiter view",
+        hint: "/recruiter",
+        perform: () => navigate("/recruiter"),
+      },
+      {
+        id: "experience",
+        label: "Experience",
+        hint: "#experience",
+        perform: () => {
+          const el = document.getElementById("experience");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+          else navigate("/#experience");
+        },
+      },
+      {
+        id: "about",
+        label: "About & full index",
+        hint: "#about",
+        perform: () => {
+          const el = document.getElementById("about");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+          else navigate("/#about");
+        },
+      },
+      {
+        id: "resume",
+        label: "Résumé (PDF)",
         hint: "↗",
-        perform: () => window.open(url, "_blank", "noopener,noreferrer"),
-      });
-    }
-
-    items.push(
-      { id: "experience", label: "View experience timeline", group: "Navigate", hint: "#experience", perform: () => router.push("/#experience") },
-      { id: "skills", label: "View skills & knowledge graph", group: "Navigate", hint: "#skills", perform: () => router.push("/#skills") },
-      { id: "about", label: "About Bhumik", group: "Navigate", hint: "#about", perform: () => router.push("/#about") },
-      { id: "theme", label: `Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`, group: "Preferences", hint: "Theme", perform: () => toggleTheme() },
-      { id: "resume", label: "Download résumé (PDF)", group: "Actions", hint: "PDF", perform: () => window.open(personalInfo.resumeUrl, "_blank", "noopener,noreferrer") },
+        perform: () =>
+          window.open(personalInfo.resumeUrl, "_blank", "noopener,noreferrer"),
+      },
+      {
+        id: "theme",
+        label: `Switch to ${theme === "dark" ? "light" : "dark"} theme`,
+        hint: theme,
+        perform: () => toggleTheme(),
+      },
+      {
+        id: "motion",
+        label: `Motion: ${preference === "static" ? "switch to Auto" : "switch to Static"}`,
+        hint: preference,
+        perform: () => setPreference(preference === "static" ? "auto" : "static"),
+      },
       {
         id: "email",
         label: "Copy email address",
-        group: "Actions",
         hint: personalInfo.email,
         perform: () => {
           navigator.clipboard?.writeText(personalInfo.email);
@@ -66,13 +117,33 @@ export default function CommandPalette({
           setTimeout(() => setCopiedNotice(false), 1800);
         },
       },
-      { id: "github", label: "Open GitHub", group: "External", hint: "@Bhumik1906", perform: () => window.open(personalInfo.githubUrl, "_blank", "noopener,noreferrer") },
-      { id: "linkedin", label: "Open LinkedIn", group: "External", hint: "bhumik1906", perform: () => window.open(personalInfo.linkedinUrl, "_blank", "noopener,noreferrer") },
-      { id: "creative", label: "Visit separate creative portfolio", group: "External", hint: "bhumik1906.vercel.app", perform: () => window.open(personalInfo.videoPortfolioUrl, "_blank", "noopener,noreferrer") }
-    );
-
-    return items;
-  }, [router, theme, toggleTheme]);
+      {
+        id: "github",
+        label: "GitHub",
+        hint: "↗",
+        perform: () =>
+          window.open(personalInfo.githubUrl, "_blank", "noopener,noreferrer"),
+      },
+      {
+        id: "linkedin",
+        label: "LinkedIn",
+        hint: "↗",
+        perform: () =>
+          window.open(personalInfo.linkedinUrl, "_blank", "noopener,noreferrer"),
+      },
+      {
+        id: "editing",
+        label: "Editing desk (creative portfolio)",
+        hint: "↗",
+        perform: () =>
+          window.open(
+            personalInfo.editingDeskUrl,
+            "_blank",
+            "noopener,noreferrer"
+          ),
+      },
+    ];
+  }, [navigate, theme, toggleTheme, preference, setPreference]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -80,7 +151,6 @@ export default function CommandPalette({
     return actions.filter(
       (a) =>
         a.label.toLowerCase().includes(q) ||
-        a.group.toLowerCase().includes(q) ||
         (a.hint && a.hint.toLowerCase().includes(q))
     );
   }, [actions, query]);
@@ -108,7 +178,9 @@ export default function CommandPalette({
       }
       if (e.key === "ArrowUp") {
         e.preventDefault();
-        setActiveIndex((i) => (i - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length));
+        setActiveIndex(
+          (i) => (i - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length)
+        );
       }
       if (e.key === "Enter" && filtered[activeIndex]) {
         e.preventDefault();
@@ -126,17 +198,16 @@ export default function CommandPalette({
   return (
     <div
       onClick={handleClose}
-      className="fixed inset-0 z-[250] bg-black/65 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-[260] bg-black/70 backdrop-blur-sm flex items-start justify-center pt-[13vh] px-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Command palette"
+      aria-label="Search and jump"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl bg-[var(--surface)] border border-[var(--line-strong)] shadow-[var(--shadow-lg)] overflow-hidden"
+        className="w-full max-w-md bg-[var(--surface)] border border-[var(--line-strong)] shadow-2xl overflow-hidden"
       >
-        <div className="px-4 py-3.5 border-b border-[var(--line)] flex items-center gap-3">
-          <span className="text-xs font-mono-tech text-[var(--accent)]">⌘K</span>
+        <div className="px-4 py-3 border-b border-[var(--line)] flex items-center gap-3">
           <input
             ref={inputRef}
             type="text"
@@ -145,22 +216,22 @@ export default function CommandPalette({
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Jump to a project, page, or command…"
+            placeholder="Search projects, pages or settings…"
             className="flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
           />
           <button
             type="button"
             onClick={handleClose}
-            className="text-[0.68rem] font-mono-tech px-2 py-0.5 rounded border border-[var(--line)] text-[var(--ink-secondary)]"
+            className="text-[0.68rem] font-mono-tech text-[var(--ink-muted)] hover:text-[var(--ink)] px-1"
           >
             Esc
           </button>
         </div>
 
-        <div className="max-h-[360px] overflow-y-auto p-2">
+        <div className="max-h-[340px] overflow-y-auto py-1">
           {filtered.length === 0 ? (
-            <p className="text-xs font-mono-tech text-[var(--ink-muted)] text-center py-8">
-              No matching commands.
+            <p className="text-xs font-mono-tech text-[var(--ink-muted)] text-center py-6">
+              No matches.
             </p>
           ) : (
             filtered.map((item, idx) => {
@@ -174,19 +245,19 @@ export default function CommandPalette({
                     item.perform();
                     if (item.id !== "email") handleClose();
                   }}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 text-sm transition-colors ${
+                  className={`w-full text-left px-4 min-h-[42px] flex items-center justify-between gap-3 text-sm transition-colors ${
                     active
-                      ? "bg-[var(--accent)] text-[var(--accent-ink)] font-medium"
-                      : "text-[var(--ink)] hover:bg-[var(--surface-elevated)]"
+                      ? "bg-[var(--violet)] text-[#F6F5F0]"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
                   }`}
                 >
                   <span>{item.label}</span>
                   <span
                     className={`text-[0.68rem] font-mono-tech shrink-0 ${
-                      active ? "opacity-80" : "text-[var(--ink-muted)]"
+                      active ? "text-[#F6F5F0]/90" : "text-[var(--ink-muted)]"
                     }`}
                   >
-                    {item.id === "email" && copiedNotice ? "Copied ✓" : item.hint}
+                    {item.id === "email" && copiedNotice ? "Copied" : item.hint}
                   </span>
                 </button>
               );

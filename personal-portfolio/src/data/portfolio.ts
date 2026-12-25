@@ -1,11 +1,20 @@
 export { personalInfo, socialLinks, navLinks } from "./personal";
 export {
-  softwareProjects,
+  projectEntries,
   getPublishedProjects,
+  getVisibleProjectList,
+  getHomepageFeatured,
+  getHomepageIndex,
   getProjectBySlug,
-  hasPublicLiveLink,
+  getProductionSitemapSlugs,
 } from "./projects";
-export type { SoftwareProject, ProjectStatus, LiveLinkStatus } from "./projects";
+export type {
+  ProjectEntry,
+  ProjectMedia,
+  ProjectLinks,
+  PublicationState,
+  DemoKey,
+} from "./projects";
 export { experiences } from "./experience";
 export { skillCategories, skillTierMeta } from "./skills";
 export { educationItems } from "./education";

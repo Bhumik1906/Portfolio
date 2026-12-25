@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { personalInfo } from "@/data/personal";
-import { getPublishedProjects } from "@/data/projects";
+import { getProductionSitemapSlugs } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const projectEntries: MetadataRoute.Sitemap = getPublishedProjects().map(
-    (p) => ({
-      url: `${personalInfo.portfolioUrl}projects/${p.slug}`,
+  const projectEntries: MetadataRoute.Sitemap = getProductionSitemapSlugs().map(
+    (slug) => ({
+      url: `${personalInfo.portfolioUrl}projects/${slug}`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,

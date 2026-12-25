@@ -82,11 +82,11 @@ export default function NomiSplitDemo({
     <figure
       ref={rootRef}
       id={variant === "hero" ? "nomi-demo" : "nomi-calculator"}
-      aria-label="Interactive Nomi bill-splitting example"
+      aria-label="Interactive Nomi bill-splitting calculator"
       className="relative"
     >
       <style jsx>{`
-        @keyframes travelAccent {
+        @keyframes travelViolet {
           0% {
             stroke-dashoffset: 100;
             opacity: 1;
@@ -102,12 +102,12 @@ export default function NomiSplitDemo({
         }
         .pulse-path {
           stroke-dasharray: 16 100;
-          animation: travelAccent 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: travelViolet 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
       `}</style>
 
       <div className="flex items-baseline justify-between gap-4 mb-5">
-        <div className="font-display text-xl sm:text-2xl font-semibold leading-tight text-[var(--ink)] tabular-nums">
+        <div className="font-display text-xl sm:text-2xl font-normal leading-tight text-[var(--ink)] tabular-nums">
           {dynamicTitle}
         </div>
         <button
@@ -116,7 +116,7 @@ export default function NomiSplitDemo({
             setRawAmount("100");
             setParticipants(3);
           }}
-          className="text-xs font-mono-tech text-[var(--ink-secondary)] hover:text-[var(--accent)] underline underline-offset-4 shrink-0 min-h-[40px] inline-flex items-center px-1"
+          className="text-xs font-mono-tech text-[var(--ink-secondary)] hover:text-[var(--violet-text)] underline underline-offset-4 shrink-0 min-h-[44px] inline-flex items-center px-1"
         >
           Reset
         </button>
@@ -135,7 +135,7 @@ export default function NomiSplitDemo({
             placeholder="100.00"
             aria-invalid={!parsed.ok}
             aria-describedby={!parsed.ok ? "nomi-input-error" : undefined}
-            className="w-full h-11 bg-transparent border-b border-[var(--line-strong)] focus:border-[var(--accent)] text-lg font-mono-tech tabular-nums text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none transition-colors"
+            className="w-full h-11 bg-transparent border-b border-[var(--line-strong)] focus:border-[var(--violet)] text-lg font-mono-tech tabular-nums text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none transition-colors"
           />
         </label>
 
@@ -156,7 +156,7 @@ export default function NomiSplitDemo({
               onClick={() => setParticipants((p) => Math.max(2, p - 1))}
               disabled={participants <= 2}
               aria-label="Remove one person"
-              className="w-11 h-11 -ml-2 inline-flex items-center justify-center text-lg text-[var(--ink)] hover:text-[var(--accent)] disabled:opacity-30 transition-colors"
+              className="w-11 h-11 -ml-2 inline-flex items-center justify-center text-lg text-[var(--ink)] hover:text-[var(--violet-text)] disabled:opacity-30 transition-colors"
             >
               −
             </button>
@@ -171,7 +171,7 @@ export default function NomiSplitDemo({
               onClick={() => setParticipants((p) => Math.min(12, p + 1))}
               disabled={participants >= 12}
               aria-label="Add one person"
-              className="w-11 h-11 -mr-2 inline-flex items-center justify-center text-lg text-[var(--ink)] hover:text-[var(--accent)] disabled:opacity-30 transition-colors"
+              className="w-11 h-11 -mr-2 inline-flex items-center justify-center text-lg text-[var(--ink)] hover:text-[var(--violet-text)] disabled:opacity-30 transition-colors"
             >
               +
             </button>
@@ -180,7 +180,7 @@ export default function NomiSplitDemo({
       </div>
 
       {!parsed.ok && (
-        <p id="nomi-input-error" role="alert" className="text-sm text-[var(--danger)] mb-5">
+        <p id="nomi-input-error" role="alert" className="text-sm text-[#FCA5A5] mb-5">
           {parsed.error}
         </p>
       )}
@@ -209,8 +209,8 @@ export default function NomiSplitDemo({
                 x2="4"
                 y2="100"
                 pathLength={100}
-                stroke="var(--accent)"
-                strokeWidth="2"
+                stroke="#6F63E9"
+                strokeWidth="2.2"
                 className="pulse-path"
               />
             )}
@@ -233,20 +233,22 @@ export default function NomiSplitDemo({
                   aria-hidden="true"
                   className="absolute -left-[24px] top-1/2 w-4 h-[1px]"
                   style={{
-                    backgroundColor: a.hasRemainder ? "var(--accent)" : "var(--line-strong)",
+                    backgroundColor: a.hasRemainder
+                      ? "var(--violet)"
+                      : "var(--line-strong)",
                   }}
                 />
                 {a.hasRemainder && (
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[27px] top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+                    className="absolute -left-[27px] top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[var(--violet)]"
                   />
                 )}
 
                 <span className="text-sm text-[var(--ink-secondary)] flex items-center gap-2">
                   <span>Person {a.person}</span>
                   {a.hasRemainder && (
-                    <span className="text-[0.68rem] font-mono-tech text-[var(--accent)]">
+                    <span className="text-[0.68rem] font-mono-tech text-[var(--violet-text)]">
                       +1 paisa
                     </span>
                   )}
@@ -254,7 +256,9 @@ export default function NomiSplitDemo({
 
                 <span
                   className={`font-mono-tech text-base sm:text-lg tabular-nums text-right min-w-[6.2rem] ${
-                    a.hasRemainder ? "text-[var(--accent)] font-semibold" : "text-[var(--ink)]"
+                    a.hasRemainder
+                      ? "text-[var(--violet-text)] font-medium"
+                      : "text-[var(--ink)]"
                   }`}
                 >
                   {a.formatted}
@@ -290,7 +294,9 @@ export default function NomiSplitDemo({
                 </span>
                 <span
                   className={`tabular-nums ${
-                    a.hasRemainder ? "text-[var(--accent)] font-semibold" : "text-[var(--ink)]"
+                    a.hasRemainder
+                      ? "text-[var(--violet-text)] font-medium"
+                      : "text-[var(--ink)]"
                   }`}
                 >
                   {a.formatted}

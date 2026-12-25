@@ -12,10 +12,10 @@ interface WasteSample {
 }
 
 const BINS: { id: BinId; label: string; color: string; key: string }[] = [
-  { id: "plastic", label: "Plastic", color: "#5EA3FF", key: "1" },
-  { id: "paper", label: "Paper", color: "#F59E0B", key: "2" },
-  { id: "organic", label: "Organic", color: "#34D399", key: "3" },
-  { id: "ewaste", label: "E-Waste", color: "#A78BFA", key: "4" },
+  { id: "plastic", label: "Plastic", color: "#60A5FA", key: "1" },
+  { id: "paper", label: "Paper", color: "#FBBF24", key: "2" },
+  { id: "organic", label: "Organic", color: "#4ADE80", key: "3" },
+  { id: "ewaste", label: "E-Waste", color: "#A49AFF", key: "4" },
 ];
 
 const SAMPLES: WasteSample[] = [
@@ -30,6 +30,8 @@ const SAMPLES: WasteSample[] = [
 export default function TrashDashMiniDemo() {
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState<BinId | null>(null);
+  const [score, setScore] = useState(0);
+  const [answered, setAnswered] = useState(0);
 
   const sample = SAMPLES[index];
   const isCorrect = choice === sample.bin;
@@ -37,11 +39,20 @@ export default function TrashDashMiniDemo() {
   const handleChoose = (binId: BinId) => {
     if (choice !== null) return;
     setChoice(binId);
+    setAnswered((a) => a + 1);
+    if (binId === sample.bin) setScore((s) => s + 1);
   };
 
   const handleNext = () => {
     setChoice(null);
     setIndex((i) => (i + 1) % SAMPLES.length);
+  };
+
+  const handleReset = () => {
+    setIndex(0);
+    setChoice(null);
+    setScore(0);
+    setAnswered(0);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -62,7 +73,7 @@ export default function TrashDashMiniDemo() {
       onKeyDown={handleKeyDown}
       role="region"
       aria-label="TrashDash waste sorting sample — press keys 1 to 4 while focused"
-      className="py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
+      className="py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--violet-text)]"
     >
       <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-[var(--line)] mb-5">
         <div className="flex items-center gap-3.5">
@@ -70,17 +81,26 @@ export default function TrashDashMiniDemo() {
             {sample.emoji}
           </span>
           <div>
-            <div className="text-base font-semibold text-[var(--ink)]">
+            <div className="text-base font-medium text-[var(--ink)]">
               {sample.name}
             </div>
             <div className="text-xs font-mono-tech text-[var(--ink-muted)]">
-              Choose a bin · keys 1–4 when focused
+              Keys 1–4 when focused
             </div>
           </div>
         </div>
-        <span className="text-xs font-mono-tech tabular-nums text-[var(--ink-secondary)]">
-          {index + 1} / {SAMPLES.length}
-        </span>
+        <div className="flex items-center gap-4 text-xs font-mono-tech tabular-nums text-[var(--ink-secondary)]">
+          <span>
+            {score}/{answered} right
+          </span>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="text-[var(--ink-secondary)] hover:text-[var(--violet-text)] underline underline-offset-4 min-h-[40px] inline-flex items-center"
+          >
+            Reset
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 mb-4">
@@ -93,22 +113,22 @@ export default function TrashDashMiniDemo() {
               type="button"
               onClick={() => handleChoose(bin.id)}
               disabled={choice !== null}
-              className="min-h-[48px] px-4 py-2.5 rounded-xl border text-sm text-left transition-all flex items-center justify-between gap-2 disabled:cursor-default"
+              className="min-h-[48px] px-4 py-2.5 border text-sm text-left transition-colors flex items-center justify-between gap-2 disabled:cursor-default"
               style={{
                 borderColor: revealCorrect
-                  ? "var(--success)"
+                  ? "#6F63E9"
                   : picked && !isCorrect
-                  ? "var(--danger)"
+                  ? "#EF4444"
                   : "var(--line-strong)",
                 backgroundColor: revealCorrect
-                  ? "rgba(52, 211, 153, 0.12)"
+                  ? "rgba(111, 99, 233, 0.16)"
                   : picked && !isCorrect
-                  ? "rgba(248, 113, 113, 0.12)"
+                  ? "rgba(239, 68, 68, 0.14)"
                   : "var(--surface)",
                 color: revealCorrect
-                  ? "var(--success)"
+                  ? "#A49AFF"
                   : picked && !isCorrect
-                  ? "var(--danger)"
+                  ? "#FCA5A5"
                   : "var(--ink)",
               }}
             >
@@ -132,22 +152,24 @@ export default function TrashDashMiniDemo() {
         {choice ? (
           <>
             <p className="text-sm text-[var(--ink-secondary)] leading-snug">
-              <strong style={{ color: isCorrect ? "var(--success)" : "var(--danger)" }}>
-                {isCorrect ? "Correct. " : "Try again next time. "}
+              <strong
+                style={{ color: isCorrect ? "#A49AFF" : "#FCA5A5" }}
+              >
+                {isCorrect ? "Correct. " : "Not quite. "}
               </strong>
               {sample.note}
             </p>
             <button
               type="button"
               onClick={handleNext}
-              className="min-h-[40px] px-2 text-xs font-mono-tech text-[var(--accent)] hover:underline underline-offset-4 shrink-0"
+              className="min-h-[44px] px-2 text-xs font-mono-tech text-[var(--violet-text)] hover:underline underline-offset-4 shrink-0"
             >
               Next →
             </button>
           </>
         ) : (
           <p className="text-xs font-mono-tech text-[var(--ink-muted)]">
-            Verified sample data from the game (4 bins · 16 items).
+            Verified sample data from TrashDash (4 bins · 16 items).
           </p>
         )}
       </div>

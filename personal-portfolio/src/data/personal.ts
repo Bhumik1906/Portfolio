@@ -9,67 +9,33 @@ export interface NavLink {
   href: string;
 }
 
-export type DisciplineId = "engineering" | "finance" | "business" | "creativity";
-
-export interface DisciplineMode {
-  id: DisciplineId;
-  label: string;
-  tagline: string;
-  detail: string;
-}
-
-export const disciplines: DisciplineMode[] = [
-  {
-    id: "engineering",
-    label: "Engineering",
-    tagline: "Structured systems & clean code",
-    detail: "Web applications, browser games, and TypeScript logic built with attention to edge cases.",
-  },
-  {
-    id: "finance",
-    label: "Finance",
-    tagline: "Precision & clear arithmetic",
-    detail: "Expense splitting in integer minor units, financial literacy tools, and market curiosity.",
-  },
-  {
-    id: "business",
-    label: "Business",
-    tagline: "Workflows & practical outcomes",
-    detail: "RPA automation training with Automation Anywhere and business systems coursework at PDEU.",
-  },
-  {
-    id: "creativity",
-    label: "Creativity",
-    tagline: "Visual clarity & storytelling",
-    detail: "Experience delivering motion and design work for 50+ freelance clients on a separate studio site.",
-  },
-];
-
 export const personalInfo = {
   fullName: "Bhumik Shah",
-  shortName: "BS",
+  firstName: "BHUMIK",
+  lastName: "SHAH",
   location: "Vadodara, India",
   locationFull: "Vadodara, Gujarat, India",
+  editionMark: "Vadodara · Ed. 01",
   university: "Pandit Deendayal Energy University",
   universityShort: "PDEU",
-  cohortLabel: "B.Tech CSBS ’28",
-  degree: "B.Tech in Computer Science and Business Systems",
+  cohortLabel: "PDEU ’28",
+  degree: "Bachelor of Technology in Computer Science and Business Systems",
+  degreeShort: "Computer Science & Business Systems",
   academicDuration: "2024–2028",
   email: "bhumik1906@gmail.com",
   portfolioUrl: "https://bhumikshah.vercel.app/",
+  editingDeskUrl: "https://bhumik1906.vercel.app/",
   videoPortfolioUrl: "https://bhumik1906.vercel.app/",
   githubUrl: "https://github.com/Bhumik1906",
   linkedinUrl: "https://www.linkedin.com/in/bhumik1906/",
   resumeUrl: "/resume/Bhumik-Shah-Resume.pdf",
-  heroHeadline: "Building at the intersection of technology, finance and business.",
-  heroSupporting:
-    "I’m a Computer Science and Business Systems student at PDEU. I build finance tools, browser applications, and workflow automations — grounded in practical problems and clear design.",
+  heroLine: "I build software, automate repetitive work and edit videos.",
   aboutParagraphs: [
-    "I’m Bhumik Shah, studying Computer Science and Business Systems at Pandit Deendayal Energy University in Gujarat. I enjoy understanding how systems work — from the arithmetic behind a shared bill to the steps inside a business workflow.",
-    "Outside the classroom, I’ve delivered editing and design projects for 50+ freelance clients. That experience taught me to communicate clearly, manage scope, and take responsibility for shipping reliable work. Off-screen, I follow cricket.",
+    "I’m Bhumik Shah, an undergraduate studying Computer Science and Business Systems at Pandit Deendayal Energy University. I like figuring out how systems actually behave — whether that is whole-paisa rounding inside Nomi, event handling inside TrashDash, or repetitive steps in a business workflow during my RPA training at Tecnoprism.",
+    "Alongside coursework, I’ve delivered video editing and design work for 50+ freelance creator and brand clients. Managing briefs, revisions, and deadlines directly has shaped how I build software today: keep the interface clear, ship what is genuinely needed, and sweat the small details.",
   ],
   learningNote:
-    "Currently strengthening Data Structures & Algorithms, Python, and backend fundamentals.",
+    "Currently focusing on Data Structures & Algorithms, Python, and backend fundamentals.",
 };
 
 export const socialLinks: SocialLink[] = [
@@ -79,8 +45,6 @@ export const socialLinks: SocialLink[] = [
 
 export const navLinks: NavLink[] = [
   { label: "Work", href: "/#work" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Playground", href: "/playground" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];

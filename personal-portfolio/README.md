@@ -1,34 +1,70 @@
-# Bhumik Shah — Personal Portfolio 3.0
+# Bhumik Shah — Work Index
 
-Personal portfolio for **Bhumik Shah** (B.Tech CSBS, PDEU, 2024–2028) built at the intersection of engineering, finance, business, and creativity.
+Personal portfolio of **Bhumik Shah** (B.Tech in Computer Science and Business Systems, Pandit Deendayal Energy University, 2024–2028).
 
-- **Personal Portfolio:** https://bhumikshah.vercel.app/
-- **Separate Creative Portfolio (Video & Motion):** https://bhumik1906.vercel.app/
+- **Live Portfolio:** https://bhumikshah.vercel.app/
+- **Separate Editing Desk (external):** https://bhumik1906.vercel.app/
 - **GitHub:** https://github.com/Bhumik1906
 
-## Architecture & Key Features
+## Concept & Design
 
-- **Adaptive Performance Engine (`src/components/performance/`):** Four rendering modes (`Ultra`, `Balanced`, `Lite`, `Minimal`) with automatic capability detection, FPS monitoring with cooldown, reduced-motion respect, tab-visibility pausing, and a bottom-right manual quality control persisted in `localStorage`.
-- **Signature 3D Experience (`SignatureSculpture.tsx`):** Single shared Three.js WebGL canvas, dynamically lazy-loaded, reacts to pointer, scroll, and active discipline (`Engineering`, `Finance`, `Business`, `Creativity`), with clean resource disposal, context-loss handling, and a static SVG fallback.
-- **Adaptive Cursor & Pooled Mouse Trail (`AdaptiveCursor.tsx`):** Pre-allocated particle pool, zero React re-renders per frame, auto-stops RAF when idle, disabled on touch devices and minimal/reduced modes.
-- **Dark & Light Themes (`ThemeContext.tsx`):** Near-black obsidian + cobalt accent (`#5EA3FF`) and warm architectural light mode (`#F6F5F1` + `#1D56B8`).
-- **Custom Interlocking BS Monogram (`BSLogo.tsx`):** Clicking 5× toggles a discoverable blueprint grid overlay.
-- **Product Exhibition & Case Studies:**
-  - **Nomi** (`/projects/nomi`): Exact integer minor-unit bill-splitting demo (`src/lib/splitBill.ts` + 6 unit tests). No misleading live login link is shown until public access is enabled.
-  - **TrashDash** (`/projects/trashdash`): Verified live link (`https://trashdash-red.vercel.app/`), direct GitHub folder link (`BOLT.AI Hackathon/TrashDash`), and interactive 4-bin sorting sample with scoped keyboard controls (`1–4`).
-- **Engineering Playground (`/playground`):** Sorting algorithm visualizer, compound growth simulator (educational illustration), and conceptual RPA invoice workflow visualizer.
-- **Skill Constellation (`SkillConstellation.tsx`):** Interactive SVG discipline graph paired with a conventional tier-filterable skill list linked to real evidence.
-- **Recruiter Mode (`/recruiter`):** Zero-WebGL, print-friendly executive summary with PDF résumé download.
-- **Command Palette (`Ctrl+K` / `Cmd+K`):** Keyboard-accessible navigation, theme switch, résumé, copy email, and external links.
+- **Cover (`#080808` / `#F6F5F0` / `#6F63E9`):** Two-line `BHUMIK / SHAH` masthead with an original violet printer's flower mark (`PrintersFlower.tsx` + `src/app/icon.svg`) and a pure CSS 3D three-panel accordion-fold guide (**Bhumik’s Work Index**) with nested hinges, local ±5° tilt, short violet pencil stroke near the guide only, and zero Three.js runtime on the homepage.
+- **Selected Work (`#DCDDE5`):** Pale-grey editorial band with a perforated top edge and sticky desktop heading. Shows up to 3 explicitly featured projects plus a compact, deterministically ordered Work Index for the rest.
+- **Route Transition:** Perforated violet vertical sheet wipe (`RouteTransition.tsx`) on genuine internal route changes with immediate navigation, hard timeout failsafe, and bypass for hash links, downloads, external URLs, reduced motion, and `/recruiter`.
+- **Single Source of Truth (`src/data/projects.ts` + `src/lib/projects.ts`):** Derives the homepage, case studies (`/projects/[slug]`), command palette (`Ctrl+K`), recruiter summary (`/recruiter`), and `sitemap.xml`.
+
+## Managing Projects
+
+All project entries live in **`src/data/projects.ts`**. The hero guide is completely independent of this collection — removing any project leaves the opening intact.
+
+### Add a project
+
+Append an object to `projectEntries` in `src/data/projects.ts` (optional media goes in `public/projects/`):
+
+```ts
+// Example entry (not published unless added to projectEntries with publicationState: "published")
+{
+  slug: "example-tool",
+  title: "Example Tool",
+  date: "2027-01",
+  year: "2027",
+  domain: "Automation",
+  status: "Live",
+  summary: "One-line summary of what the tool does.",
+  problem: "The concrete problem that motivated the build.",
+  contribution: "What you personally designed and implemented.",
+  decision: {
+    title: "Key engineering decision",
+    body: "Why you chose this approach.",
+  },
+  tradeOff: {
+    title: "Trade-off accepted",
+    body: "What limitation comes with that decision.",
+  },
+  evidence: "Repository, tests, or live link verifying the work.",
+  technologies: ["TypeScript", "Next.js"],
+  links: {
+    source: "https://github.com/Bhumik1906/example-tool",
+    sourceLabel: "Source on GitHub",
+  },
+  publicationState: "draft", // visible only in local dev preview
+}
+```
+
+### Feature, reorder, unpublish, or update
+
+- **Feature on homepage:** set `featuredOrder: 1 | 2 | 3` (maximum 3 featured entries are displayed). Omit `featuredOrder` to list the project in the compact Work Index below featured spreads.
+- **Reorder:** featured entries sort by `featuredOrder`; index entries sort newest `date` first, then `slug`.
+- **Unpublish / hide:** set `publicationState: "draft"` (local preview only) or `"archived"` (hidden everywhere, including production pages, search, and `sitemap.xml`).
+- **Specialized interactive demo:** add an optional `demoKey` registered in `src/components/projects/DemoRegistry.tsx`. Standard projects need no demo entry.
 
 ## Local Development & Verification
 
 ```bash
 npm install
 npm run dev
-node --experimental-strip-types --test src/lib/splitBill.test.ts
+node --experimental-strip-types --test src/lib/splitBill.test.ts src/lib/projects.test.ts
+npx tsc --noEmit
 npm run lint
 npm run build
 ```
-
-See [UPDATING.md](./UPDATING.md) for content maintenance instructions.

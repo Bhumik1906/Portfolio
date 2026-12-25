@@ -17,10 +17,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#06070A",
+          backgroundColor: "#080808",
           padding: "72px 84px",
-          color: "#F4F4F6",
-          borderTop: "8px solid #5EA3FF",
+          color: "#F6F5F0",
+          borderTop: "10px solid #6F63E9",
         }}
       >
         <div
@@ -31,39 +31,26 @@ export default function OpenGraphImage() {
             fontSize: 22,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "#5EA3FF",
+            color: "#A49AFF",
           }}
         >
-          <span>BS // Portfolio 3.0</span>
-          <span>B.Tech CSBS · PDEU ’28</span>
+          <span>Bhumik’s Work Index · Ed. 01</span>
+          <span>Vadodara, India · PDEU ’28</span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
-              fontSize: 96,
-              fontWeight: 700,
-              letterSpacing: "-0.04em",
-              lineHeight: 1,
+              fontSize: 102,
+              fontWeight: 400,
+              letterSpacing: "-0.045em",
+              lineHeight: 0.94,
             }}
           >
-            Bhumik Shah
+            BHUMIK SHAH
           </div>
-          <div
-            style={{
-              display: "flex",
-              gap: 16,
-              fontSize: 30,
-              color: "#A0AAB8",
-            }}
-          >
-            <span>Engineering</span>
-            <span style={{ color: "#5EA3FF" }}>·</span>
-            <span>Finance</span>
-            <span style={{ color: "#5EA3FF" }}>·</span>
-            <span>Business</span>
-            <span style={{ color: "#5EA3FF" }}>·</span>
-            <span>Automation</span>
+          <div style={{ fontSize: 32, color: "#B8B7B0" }}>
+            I build software, automate repetitive work and edit videos.
           </div>
         </div>
 
@@ -72,14 +59,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(244,244,246,0.16)",
+            borderTop: "1px solid rgba(246,245,240,0.16)",
             paddingTop: 26,
             fontSize: 24,
-            color: "#F4F4F6",
+            color: "#F6F5F0",
           }}
         >
           <span>bhumikshah.vercel.app</span>
-          <span style={{ color: "#5EA3FF" }}>github.com/Bhumik1906</span>
+          <span style={{ color: "#A49AFF" }}>github.com/Bhumik1906</span>
         </div>
       </div>
     ),
